@@ -1,0 +1,138 @@
+/* PŘÍPAD 719 – jednotná tisková identita (A4) */
+@import url('fonts/fonts.css');
+
+:root {
+  --ink: #17120f;
+  --ink-2: #4a403a;
+  --ink-3: #7a6e66;
+  --wine: #6b1420;
+  --wine-2: #8e2a35;
+  --paper: #fbf7ef;
+  --beige: #efe5d3;
+  --beige-2: #e2d3b8;
+  --line: #cdbfa8;
+  --black: #111;
+  --gold: #a8843f;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #888; }
+body { font-family: 'InterW', 'Inter', 'DejaVu Sans', sans-serif; color: var(--ink); font-size: 10.2pt; line-height: 1.42;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+@page { size: A4; margin: 0; }
+
+.page {
+  width: 210mm; height: 297mm; margin: 0 auto 8mm; background: #fff; position: relative; overflow: hidden;
+  padding: 19mm 15mm 17mm; page-break-after: always; break-after: page;
+}
+.page:last-child { page-break-after: auto; break-after: auto; }
+@media print { html, body { background: #fff; } .page { margin: 0; } }
+
+/* hlavička / patička listu */
+.runhead { position: absolute; top: 0; left: 0; right: 0; height: 11mm; background: var(--black); color: #efe5d3;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 15mm; font-family: 'Oswald', sans-serif;
+  font-weight: 500; letter-spacing: .18em; font-size: 8.4pt; text-transform: uppercase; }
+.runhead b { color: #fff; font-weight: 700; }
+.runhead .case { display: flex; align-items: center; gap: 3mm; }
+.runhead .case i { display: inline-block; width: 2.2mm; height: 2.2mm; background: var(--wine-2); transform: rotate(45deg); }
+.runfoot { position: absolute; bottom: 6mm; left: 15mm; right: 15mm; border-top: .3mm solid var(--line); padding-top: 1.6mm;
+  display: flex; justify-content: space-between; font-size: 7pt; color: var(--ink-3); letter-spacing: .04em; }
+
+/* typografie */
+h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; margin: 0; line-height: 1.12; }
+h1 { font-size: 26pt; font-weight: 900; }
+h2 { font-size: 17pt; font-weight: 700; }
+h3 { font-size: 12pt; font-weight: 700; }
+p { margin: 0 0 2.2mm; }
+.small { font-size: 8.4pt; }
+.muted { color: var(--ink-2); }
+.mono { font-family: 'Courier Prime', 'Courier New', monospace; }
+.caps { text-transform: uppercase; letter-spacing: .12em; }
+
+/* označení důkazu */
+.doc-head { display: flex; align-items: flex-end; justify-content: space-between; border-bottom: .7mm solid var(--ink);
+  padding-bottom: 2.2mm; margin-bottom: 4mm; }
+.doc-head .t small { display: block; font-family: 'Oswald', sans-serif; letter-spacing: .2em; text-transform: uppercase; font-size: 8pt;
+  color: var(--wine); margin-bottom: 1mm; }
+.evtag { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 15pt; letter-spacing: .06em; border: .6mm solid var(--ink);
+  padding: .6mm 3mm; background: #fff; position: relative; white-space: nowrap; }
+.evtag::before { content: 'DŮKAZ'; position: absolute; top: -3.4mm; left: 0; font-size: 6pt; letter-spacing: .25em; font-weight: 500; color: var(--ink-2); }
+.evtag.plain::before { content: 'LIST'; }
+
+.stamp { display: inline-block; border: .7mm solid var(--wine); color: var(--wine); font-family: 'Special Elite', 'Courier Prime', monospace;
+  font-size: 13pt; padding: 1mm 3.5mm; transform: rotate(-6deg); letter-spacing: .12em; opacity: .88; border-radius: 1.2mm; }
+.stamp.sm { font-size: 9pt; padding: .6mm 2.4mm; }
+
+.box { border: .3mm solid var(--line); background: var(--paper); padding: 3.5mm 4mm; border-radius: 1mm; }
+.note { border-left: 1.2mm solid var(--wine); background: #f7f1e6; padding: 2.4mm 3.5mm; font-size: 9pt; }
+
+table.grid { width: 100%; border-collapse: collapse; font-size: 9pt; }
+table.grid th { text-align: left; font-family: 'Oswald', sans-serif; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+  font-size: 7.6pt; background: var(--ink); color: #fff; padding: 1.4mm 2mm; }
+table.grid td { padding: 1.25mm 2mm; border-bottom: .25mm solid var(--line); vertical-align: top; }
+table.grid tr:nth-child(even) td { background: #faf6ee; }
+table.grid td.mono, table.grid .mono { font-size: 9.2pt; }
+
+/* výslechový protokol */
+.protocol { border: .4mm solid var(--ink); margin-bottom: 4.5mm; background: #fff; }
+.protocol .ph { display: grid; grid-template-columns: 24mm 1fr auto; gap: 3.5mm; align-items: center; background: var(--beige);
+  border-bottom: .4mm solid var(--ink); padding: 2.2mm 3mm; }
+.protocol .ph img { width: 24mm; height: 30mm; object-fit: cover; border: .3mm solid var(--ink); display: block; }
+.protocol .ph .meta { font-size: 8.3pt; line-height: 1.35; }
+.protocol .ph .meta b.n { font-family: 'Playfair Display', serif; font-size: 13pt; display: block; margin-bottom: .6mm; }
+.protocol .pb { padding: 2.6mm 4mm 2.4mm; font-family: 'Courier Prime', monospace; font-size: 9.6pt; line-height: 1.38; }
+.protocol .pb p { margin: 0 0 1.5mm; }
+.protocol .pb .q { font-weight: 700; }
+.protocol .pb .q::before { content: 'OTÁZKA: '; letter-spacing: .05em; }
+.protocol .pb .a::before { content: 'ODPOVĚĎ: '; font-weight: 700; letter-spacing: .05em; }
+.protocol .pf { border-top: .25mm dashed var(--line); padding: 1.4mm 4mm; font-size: 7.6pt; color: var(--ink-3); display: flex; justify-content: space-between; }
+
+/* profily */
+.suspects { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.card { border: .4mm solid var(--ink); background: #fff; display: grid; grid-template-columns: 33mm 1fr; }
+.card .ph { border-right: .4mm solid var(--ink); position: relative; background: #222; }
+.card .ph img { width: 100%; height: 41mm; object-fit: cover; display: block; }
+.card .ph .num { position: absolute; left: 0; right: 0; bottom: 0; background: var(--ink); color: #fff; text-align: center;
+  font-family: 'Oswald', sans-serif; letter-spacing: .2em; font-size: 8pt; padding: .8mm 0; }
+.card .body { padding: 2.5mm 3mm; font-size: 8.5pt; line-height: 1.34; }
+.card .body h3 { font-size: 12.5pt; margin-bottom: .6mm; }
+.card .body .role { color: var(--wine); font-weight: 600; font-size: 8.3pt; margin-bottom: 1.6mm; }
+.card .body dl { margin: 0; display: grid; grid-template-columns: 17mm 1fr; gap: .8mm 2mm; }
+.card .body dt { font-family: 'Oswald', sans-serif; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; font-size: 6.8pt; color: var(--ink-3); padding-top: .4mm; }
+.card .body dd { margin: 0; }
+.card .wide { grid-column: 1 / -1; border-top: .3mm solid var(--line); padding: 2mm 3mm 2.4mm; font-size: 8.4pt; line-height: 1.35; background: var(--paper); }
+
+/* účtenka */
+.receipt { width: 72mm; background: #fff; font-family: 'Courier Prime', monospace; font-size: 8.8pt; line-height: 1.3; padding: 6mm 4.5mm 7mm;
+  position: relative; box-shadow: 0 0 0 .3mm #bbb; color: #111; }
+.receipt::before, .receipt::after { content: ''; position: absolute; left: 0; right: 0; height: 3mm;
+  background: linear-gradient(135deg, transparent 50%, #fff 50%) 0 0/3mm 3mm repeat-x, linear-gradient(225deg, transparent 50%, #fff 50%) 0 0/3mm 3mm repeat-x; }
+.receipt::before { top: -3mm; transform: rotate(180deg); }
+.receipt::after { bottom: -3mm; }
+.receipt .c { text-align: center; }
+.receipt .r { display: flex; justify-content: space-between; gap: 2mm; }
+.receipt hr { border: 0; border-top: .35mm dashed #555; margin: 1.6mm 0; }
+.receipt .big { font-size: 11pt; font-weight: 700; }
+.receipt .logo { font-family: 'Playfair Display', serif; font-size: 14pt; font-weight: 700; letter-spacing: .08em; }
+
+/* SMS */
+.phone { border: .5mm solid var(--ink); border-radius: 5mm; padding: 3mm 3.5mm 4mm; background: #fff; }
+.phone .top { font-family: 'Oswald', sans-serif; letter-spacing: .14em; text-transform: uppercase; font-size: 7.6pt; color: var(--ink-2);
+  border-bottom: .3mm solid var(--line); padding-bottom: 1.5mm; margin-bottom: 2mm; display: flex; justify-content: space-between; }
+.thread { margin-bottom: 2.6mm; }
+.thread .who { font-weight: 700; font-size: 8.6pt; margin: 0 0 1.2mm; padding: .6mm 2mm; background: var(--beige); border-radius: 1mm; }
+.msg { max-width: 84%; padding: 1.2mm 2.4mm; border-radius: 2.6mm; margin: 0 0 1.1mm; font-size: 8.5pt; line-height: 1.32; position: relative; }
+.msg .ts { display: block; font-size: 6.8pt; color: var(--ink-3); margin-top: .5mm; font-family: 'Courier Prime', monospace; }
+.msg.out { margin-left: auto; background: #2a2523; color: #fff; border-bottom-right-radius: .6mm; }
+.msg.out .ts { color: #cfc3b5; text-align: right; }
+.msg.in { background: #fff; border: .35mm solid #8d8178; border-bottom-left-radius: .6mm; }
+.daysep { text-align: center; font-size: 6.8pt; color: var(--ink-3); letter-spacing: .14em; text-transform: uppercase; margin: 1.2mm 0 1mm; }
+.call { font-size: 8.2pt; border: .3mm dashed #8d8178; border-radius: 2mm; padding: 1.2mm 2.4mm; margin: 0 0 1.4mm; text-align: center; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.cols-3-2 { display: grid; grid-template-columns: 3fr 2fr; gap: 5mm; }
+
+/* formulář */
+.check { display: inline-block; width: 9mm; height: 9mm; border: .7mm solid var(--ink); background: #fff; vertical-align: middle; }
+.field { border-bottom: .4mm solid var(--ink); height: 11mm; }

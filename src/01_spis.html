@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Případ 719 – Vyšetřovací spis</title>
+<link rel="stylesheet" href="../assets/case.css">
+<style>
+  .cover { background: #121011; color: #efe5d3; padding: 0; }
+  .cover .inner { position: absolute; inset: 12mm; border: .5mm solid #6f6458; padding: 16mm 14mm; display: flex; flex-direction: column; }
+  .cover .kicker { font-family: 'Oswald', sans-serif; letter-spacing: .4em; font-size: 9pt; color: #b9a98f; text-transform: uppercase; }
+  .cover h1 { font-size: 64pt; color: #fff; letter-spacing: .02em; margin: 6mm 0 0; line-height: .95; }
+  .cover h1 span { color: #b3333f; }
+  .cover .sub { font-family: 'Playfair Display', serif; font-style: italic; font-size: 16pt; color: #d9ccb6; margin-top: 4mm; }
+  .cover .tape { position: absolute; left: -20mm; right: -20mm; top: 118mm; height: 13mm; background: #e9dfc9; color: #121011; transform: rotate(-4deg);
+    font-family: 'Oswald', sans-serif; font-weight: 700; letter-spacing: .5em; font-size: 12pt; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; }
+  .cover .contents { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm 10mm; font-size: 9.4pt; color: #e8dcc6; }
+  .cover .contents div { display: flex; justify-content: space-between; border-bottom: .25mm dotted #6f6458; padding-bottom: .8mm; }
+  .cover .contents b { font-family: 'Oswald', sans-serif; font-weight: 500; letter-spacing: .1em; color: #fff; margin-right: 3mm; }
+  .cover .rules { border: .4mm solid #6f6458; padding: 4mm 5mm; margin: 0 0 7mm; font-size: 9.6pt; line-height: 1.5; color: #efe5d3; background: rgba(255,255,255,.03); }
+  .cover .rules h3 { font-family: 'Oswald', sans-serif; letter-spacing: .25em; font-size: 9pt; font-weight: 500; color: #b9a98f; margin-bottom: 2mm; text-transform: uppercase; }
+  .cover .bigq { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 30pt; color: #fff; margin-bottom: 2mm; }
+  .cover .stamp { color: #c9454f; border-color: #c9454f; }
+  .cover .foot { margin-top: 6mm; font-size: 7.4pt; color: #8f8273; display: flex; justify-content: space-between; }
+
+  .report-grid { display: grid; grid-template-columns: 34mm 1fr; border: .4mm solid var(--ink); }
+  .report-grid > div { padding: 2mm 3mm; border-bottom: .25mm solid var(--line); font-size: 9.6pt; }
+  .report-grid > div:nth-child(odd) { background: var(--beige); font-family: 'Oswald', sans-serif; letter-spacing: .1em; text-transform: uppercase; font-size: 7.8pt; font-weight: 500; padding-top: 2.6mm; }
+  .report-grid > div:nth-last-child(-n+2) { border-bottom: 0; }
+  .victim { display: grid; grid-template-columns: 36mm 1fr; gap: 5mm; align-items: start; }
+  .victim img { width: 36mm; height: 45mm; object-fit: cover; border: .4mm solid var(--ink); filter: grayscale(.35); }
+  ol.tl { margin: 0; padding: 0; list-style: none; border-left: .6mm solid var(--wine); }
+  ol.tl li { padding: 0 0 1.5mm 4mm; position: relative; font-size: 9.4pt; }
+  ol.tl li::before { content: ''; position: absolute; left: -1.9mm; top: 1.4mm; width: 3.2mm; height: 3.2mm; border-radius: 50%; background: #fff; border: .6mm solid var(--wine); }
+  ol.tl li b { font-family: 'Courier Prime', monospace; display: inline-block; min-width: 13mm; }
+
+  .plan-wrap svg { width: 100%; height: auto; display: block; border: .4mm solid var(--ink); }
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm 6mm; font-size: 8.8pt; margin-top: 4mm; }
+  .legend div b { font-family: 'Oswald', sans-serif; letter-spacing: .06em; }
+
+  .witness .ph { grid-template-columns: 1fr auto; }
+  .witness .pb { font-size: 9.5pt; }
+  .witness .pb::before { content: none; }
+
+  table.grid.cctv td, table.grid.acl td { padding-top: .75mm; padding-bottom: .75mm; }
+  .cctv td.t, .acl td.t { font-family: 'Courier Prime', monospace; font-weight: 700; white-space: nowrap; }
+  .cctv td.cam { font-family: 'Oswald', sans-serif; letter-spacing: .06em; white-space: nowrap; }
+
+  .labhead { display: flex; justify-content: space-between; align-items: center; border: .4mm solid var(--ink); padding: 2.4mm 3.5mm; background: var(--paper); margin-bottom: 3mm; }
+  .labhead .nm { font-family: 'Oswald', sans-serif; letter-spacing: .14em; font-size: 10pt; font-weight: 700; }
+  .pos { font-weight: 800; color: var(--wine); letter-spacing: .06em; }
+  .neg { color: var(--ink-2); letter-spacing: .06em; }
+  .ticket { width: 66mm; }
+</style>
+</head>
+<body>
+
+<!-- =================== LIST 1 – OBÁLKA =================== -->
+<section class="page cover">
+  <div class="inner">
+    <div class="kicker">Máme rádi Kapitol · Vánoční speciál 2026 · Velké finále</div>
+    <h1>PŘÍPAD<br><span>719</span></h1>
+    <div class="sub">Smrt v Zimní zahradě</div>
+    <div style="margin-top:8mm"><span class="stamp">VYŠETŘOVACÍ SPIS · ČÁST PRO TÝMY</span></div>
+    <div class="tape">NEOTVÍRAT PŘED POKYNEM MODERÁTORA · NEOTVÍRAT PŘED POKYNEM MODERÁTORA ·</div>
+
+    <div style="margin-top:62mm">
+      <div class="rules">
+        <h3>Zadání</h3>
+        <div class="bigq">Kdo je vrah?</div>
+        Viktor Lánský byl otráven během vánočního večírku. Podezřelí jsou čtyři. Pachatel je <b>jediný</b> a jednal <b>sám</b>.
+        Všechno, co k odhalení potřebujete, je v tomto spisu. Nepotřebujete žádné odborné znalosti – stačí číst pozorně a porovnávat.
+        Na formuláři označte <b>jediné jméno</b>. Odpověď je definitivní.
+      </div>
+      <div class="contents">
+        <div><span><b>LIST 2</b> Úvodní zpráva</span><span>&nbsp;</span></div>
+        <div><span><b>D03</b> Výpovědi svědků</span><span>list 7</span></div>
+        <div><span><b>LIST 3</b> Podezřelí</span><span>&nbsp;</span></div>
+        <div><span><b>D04</b> Kamerový protokol</span><span>list 8</span></div>
+        <div><span><b>D01</b> Plánek salonku</span><span>list 4</span></div>
+        <div><span><b>D05</b> Přístupový systém</span><span>list 8</span></div>
+        <div><span><b>D02</b> Výslechy podezřelých</span><span>listy 5–6</span></div>
+        <div><span><b>D06 · D07</b> Bar · Laboratoř</span><span>list 9</span></div>
+        <div><span>&nbsp;</span><span>&nbsp;</span></div>
+        <div><span><b>D08</b> Zprávy z telefonů</span><span>list 10</span></div>
+      </div>
+    </div>
+    <div class="foot"><span>Spis obsahuje 10 listů.</span><span>Fiktivní případ · všechny osoby, firmy a instituce jsou smyšlené</span></div>
+  </div>
+</section>
+
+<!-- =================== LIST 2 – ÚVODNÍ ZPRÁVA =================== -->
+<section class="page">
+  <div class="runhead"><span class="case"><i></i><b>PŘÍPAD 719</b> · Vyšetřovací spis</span><span>List 2 / 10</span></div>
+  <div class="doc-head">
+    <div class="t"><small>Odbor vyšetřování závažné kriminality · fiktivní útvar</small><h2>Úvodní zpráva o události</h2></div>
+    <div class="evtag plain">č. j. 719/2026</div>
+  </div>
+
+  <div class="report-grid">
+    <div>Věc</div><div><b>Náhlé úmrtí – podezření na úmyslnou otravu</b></div>
+    <div>Oběť</div><div><b>Viktor Lánský</b>, 61 let, zakladatel a předseda představenstva společnosti Lánský Capital a.s.</div>
+    <div>Místo</div><div>Grandhotel Aurelius, Praha 1 – 1. patro, salonek „Zimní zahrada“</div>
+    <div>Datum</div><div>sobota 12. prosince 2026</div>
+    <div>Časy</div><div>kolaps oběti <b>22:53</b> · příjezd záchranné služby 23:04 · úmrtí konstatováno <b>23:21</b></div>
+    <div>Vyšetřuje</div><div>kpt. Eva Strnadová (vedoucí týmu), por. Jakub Malý</div>
+  </div>
+
+  <div class="victim" style="margin-top:5mm">
+    <img src="../assets/portraits/viktor-lansky.svg" alt="Viktor Lánský">
+    <div>
+      <h3 style="margin-bottom:1.6mm">Okolnosti</h3>
+      <p>Společnost Lánský Capital a.s. pořádala v salonku Zimní zahrada vánoční večírek spojený s oslavou <b>30. výročí založení firmy</b> (64 hostů, 19:00–01:00).
+      Vrcholem večera bylo promítnutí výročního videa a proslov zakladatele.</p>
+      <p>Viktor Lánský zakončil proslov přípitkem. Jako vždy připíjel whisky z <b>vlastní křišťálové sklenice s monogramem „V. L.“</b>
+      a sklenici vypil. Krátce nato se vrátil ke stolu č. 1, kde ve <b>22:53 zkolaboval</b>. Okamžitě mu poskytl první pomoc host večírku
+      MUDr. Richard Holan. Resuscitace, převzatá záchrannou službou, byla neúspěšná.</p>
+    </div>
+  </div>
+
+  <h3 style="margin:4.5mm 0 2mm">Předběžná zjištění</h3>
+  <ol class="tl">
+    <li><b>22:46</b> Oběť zakončuje proslov přípitkem a vypíjí whisky ze své sklenice.</li>
+    <li><b>22:53</b> Kolaps oběti u stolu č. 1.</li>
+    <li><b>23:40</b> Sklenice oběti se zbytkem nápoje zajištěna (stopa č. 1).</li>
+    <li><b>00:35</b> V odpadkovém koši v servisní chodbě za salonkem nalezena prázdná lahvička s kapátkem (stopa č. 12).</li>
+    <li><b>09:10</b> (13. 12.) Laboratoř potvrzuje otravu rychle působícím jedem podaným v nápoji – viz <b>D07</b>.</li>
+  </ol>
+
+  <div class="two" style="margin-top:4mm">
+    <div class="box">
+      <h3 style="font-size:10.5pt;margin-bottom:1.4mm">Okruh podezřelých</h3>
+      <p class="small" style="margin:0">S ohledem na motiv a přístup k oběti byli vytipováni <b>čtyři podezřelí</b> (list 3).
+      Hotelový personál a ostatní hosté byli prověřeni a z okruhu podezřelých vyloučeni. Pachatel je jediný a jednal sám.</p>
+    </div>
+    <div class="box">
+      <h3 style="font-size:10.5pt;margin-bottom:1.4mm">Poznámka k časům</h3>
+      <p class="small" style="margin:0">Časy z kamer, přístupového systému a pokladny jsou přesné a navzájem sladěné.
+      Časy uváděné svědky a podezřelými jsou jejich vlastní odhady („asi“, „kolem“) a mohou se lišit o minutu či dvě.</p>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top:4.5mm">
+    <b>ÚKOL VYŠETŘOVACÍHO TÝMU:</b> Na základě shromážděných materiálů určete, <b>kdo z podezřelých otrávil Viktora Lánského</b>.
+  </div>
+  <div style="position:absolute;right:18mm;bottom:22mm"><span class="stamp">DŮVĚRNÉ</span></div>
+  <div class="runfoot"><span>PŘÍPAD 719 · Máme rádi Kapitol – Vánoční speciál 2026</span><span>Fiktivní dokument pro účely hry</span></div>
+</section>
+
+<!-- =================== LIST 3 – PODEZŘELÍ =================== -->
+<section class="page">
+  <div class="runhead"><span class="case"><i></i><b>PŘÍPAD 719</b> · Vyšetřovací spis</span><span>List 3 / 10</span></div>
+  <div class="doc-head">
+    <div class="t"><small>Okruh podezřelých osob</small><h2>Podezřelí</h2></div>
+    <div class="evtag plain">4 osoby</div>
+  </div>
+
+  <div class="suspects" style="grid-template-columns:1fr">
+    <div class="card">
+      <div class="ph"><img src="../assets/portraits/klara-lanska.svg" alt=""><div class="num">PODEZŘELÁ A</div></div>
+      <div class="body">
+        <h3>Klára Lánská</h3>
+        <div class="role">52 let · majitelka Galerie Lánská · manželka oběti</div>
+        <dl>
+          <dt>Vztah</dt><dd>Manželka oběti, 26 let manželství. Podle více zdrojů v posledních měsících výrazné napětí.</dd>
+          <dt>Podezření</dt><dd>Případný rozvod by pro ni měl zásadní finanční dopady. Seděla s obětí u stolu č. 1.</dd>
+          <dt>Večer</dt><dd>Od 19:00 na večírku. Uvádí, že během videa a proslovu seděla u stolu č. 1.</dd>
+          <dt>Oblečení</dt><dd>vínově červené večerní šaty, perlový náhrdelník</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ph"><img src="../assets/portraits/daniel-kovar.svg" alt=""><div class="num">PODEZŘELÝ B</div></div>
+      <div class="body">
+        <h3>Ing. Daniel Kovář</h3>
+        <div class="role">44 let · obchodní ředitel a člen představenstva Lánský Capital a.s.</div>
+        <dl>
+          <dt>Vztah</dt><dd>Nejbližší spolupracovník oběti, ve firmě 15 let. Hotelem veden jako zástupce klienta pro akci.</dd>
+          <dt>Podezření</dt><dd>Spravuje klientské účty. Připravil výroční video, které se promítalo těsně před přípitkem.</dd>
+          <dt>Večer</dt><dd>Uvádí, že během videa byl u režijního pultu v zadní části sálu.</dd>
+          <dt>Oblečení</dt><dd>tmavě modrý oblek, vínová kravata</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ph"><img src="../assets/portraits/richard-holan.svg" alt=""><div class="num">PODEZŘELÝ C</div></div>
+      <div class="body">
+        <h3>MUDr. Richard Holan</h3>
+        <div class="role">66 let · praktický lékař se soukromou praxí · přítel rodiny</div>
+        <dl>
+          <dt>Vztah</dt><dd>Přítel oběti ze studií, kmotr jejich syna, spoluhráč z golfu. Na večírek zván každý rok.</dd>
+          <dt>Podezření</dt><dd>Lékař s přístupem k léčivům; měl u sebe lékařskou brašnu. Poskytoval oběti první pomoc.</dd>
+          <dt>Večer</dt><dd>Uvádí, že od 22:20 seděl u baru.</dd>
+          <dt>Oblečení</dt><dd>smoking, vínový motýlek, zlatý kapesníček</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ph"><img src="../assets/portraits/lucie-markova.svg" alt=""><div class="num">PODEZŘELÁ D</div></div>
+      <div class="body">
+        <h3>Lucie Marková</h3>
+        <div class="role">34 let · osobní asistentka oběti · organizátorka večírku</div>
+        <dl>
+          <dt>Vztah</dt><dd>Pracuje pro oběť tři roky (od 2023). Narozena v Liberci, v roce 2018 přijala příjmení po matce.</dd>
+          <dt>Podezření</dt><dd>Připravovala celý večírek včetně programu a přípitku. Předala barmanovi sklenici oběti.</dd>
+          <dt>Večer</dt><dd>Uvádí, že během videa a proslovu byla v hotelové kuchyni se šéfkuchařem.</dd>
+          <dt>Oblečení</dt><dd>tmavě zelený sametový kalhotový kostým, zlatá brož</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <div class="runfoot"><span>PŘÍPAD 719 · Máme rádi Kapitol – Vánoční speciál 2026</span><span>Fiktivní dokument pro účely hry</span></div>
+</section>
+
+<!-- =================== LIST 4 – D01 PLÁNEK =================== -->
+<section class="page">
+  <div class="runhead"><span class="case"><i></i><b>PŘÍPAD 719</b> · Vyšetřovací spis</span><span>List 4 / 10</span></div>
+  <div class="doc-head">
+    <div class="t"><small>Ohledání místa činu · nákres</small><h2>Plánek salonku a přilehlých prostor</h2></div>
+    <div class="evtag">D01</div>
+  </div>
+  <div class="plan-wrap"><!--svg:../assets/plan-salonku.svg--></div>
+  <div class="legend">
+    <div><b>S1</b> – služební dveře mezi servisní chodbou a salonkem. Ze strany chodby je otevře <b>jen přístupová karta</b>, ze strany salonku tlačítko. Každé otevření se zaznamenává (D05).</div>
+    <div><b>S2</b> – dveře na servisní schodiště do skladu, otevírají se kartou z obou stran (D05).</div>
+    <div><b>Servisní chodba</b> – vede od dveří S1 a S2 ke kuchyni. Hosté do ní nemají přístup; kamera K3 je mimo provoz.</div>
+    <div><b>Kuchyně</b> – má dvoje dveře: do servisní chodby a vstup personálu z hotelové chodby (v záběru K1).</div>
+    <div><b>K1</b> – kamera na hotelové chodbě: hlavní vchod salonku a vstup personálu do kuchyně. <b>K2</b> – vstupní hala a recepce v přízemí.</div>
+    <div><b>Terasa</b> – v zimě uzavřena, dveře zamčené. Salonek samotný kamerami sledován není.</div>
+  </div>
+  <div class="runfoot"><span>PŘÍPAD 719 · Máme rádi Kapitol – Vánoční speciál 2026</span><span>Nákres není v přesném měřítku · fiktivní dokument</span></div>
+</section>
+
+<!-- =================== LIST 5 – D02 VÝSLECHY 1/2 =================== -->
+<section class="page">
+  <div class="runhead"><span class="case"><i></i><b>PŘÍPAD 719</b> · Vyšetřovací spis</span><span>List 5 / 10</span></div>
+  <div class="doc-head">
+    <div class="t"><small>Protokoly o podání vysvětlení · podezřelí (1/2)</small><h2>Výslechy podezřelých</h2></div>
+    <div class="evtag">D02</div>
+  </div>
+
+  <div class="protocol">
+    <div class="ph">
+      <img src="../assets/portraits/klara-lanska.svg" alt="">
+      <div class="meta"><b class="n">Klára Lánská</b>manželka oběti<br>13. 12. 2026, 00:20–00:38 · salonek „Jasmín“, Grandhotel Aurelius<br>vyslýchá: kpt. E. Strnadová</div>
+      <span class="stamp sm">PODEZŘELÁ A</span>
+    </div>
+    <div class="pb">
+      <p class="q">Kde jste byla během promítání videa a proslovu vašeho manžela?</p>
+      <p class="a">U stolu číslo jedna, vedle Viktora. Kde jinde bych byla? Bylo to jeho velké výročí. Viděla jsem celé video i přípitek – Viktor tu whisky vypil naráz, jako vždycky.</p>
+      <p class="q">Opustila jste během večera salonek?</p>
+      <p class="a">Jen jednou, kolem desáté, na toaletu. Pak už ne.</p>
+      <p class="q">Jaký byl váš vztah s manželem?</p>
+      <p class="a">Jsme spolu dvacet šest let. On má své chyby, já také. Ale o žádném rozvodu nevím, jestli narážíte na tohle. Lidi rádi mluví.</p>
+      <p class="q">Co víte o ostatních hostech u vašeho stolu?</p>
+      <p class="a">Lucie je poklad, bez ní by se Viktor ztratil v kalendáři. A Richard? Ten by Viktorovi dal poslední košili. Tedy kdyby nějakou ještě měl.</p>
+    </div>
+    <div class="pf"><span>Protokol přečten a podepsán bez námitek.</span><span>č. j. 719/2026-04</span></div>
+  </div>
+
+  <div class="protocol">
+    <div class="ph">
+      <img src="../assets/portraits/daniel-kovar.svg" alt="">
+      <div class="meta"><b class="n">Ing. Daniel Kovář</b>obchodní ředitel Lánský Capital a.s.<br>13. 12. 2026, 00:45–01:02 · salonek „Jasmín“<br>vyslýchá: por. J. Malý</div>
+      <span class="stamp sm">PODEZŘELÝ B</span>
+    </div>
+    <div class="pb">
+      <p class="q">Kde jste byl mezi 22:30 a 22:50?</p>
+      <p class="a">Vzadu u režie. To video jsem připravoval já, tak jsem chtěl mít jistotu, že poběží. A dobře že tak – hned na začátku vypadl zvuk a s technikem jsme lezli pod pult přepojovat kabely. Pod tím pultem to vypadá jako na Václaváku ve dvě ráno. Od pultu jsem se hnul až po přípitku.</p>
+      <p class="q">Měl jste s panem Lánským v poslední době nějaké spory?</p>
+      <p class="a">Vůbec ne. Patnáct let jsme táhli za jeden provaz. O žádném auditu ani ničem podobném nevím.</p>
+      <p class="q">Hotel vám pro akci vydal přístupovou kartu ORG-02. Kde je?</p>
+      <p class="a">Tu nemám. Kolem desáté si ji ode mě půjčila Lucie Marková, prý jí ta její od služebního vchodu zlobí. Do té doby jsem ji měl v kapse saka a nikomu jinému ji nedal. Pak jsem na ni v tom zmatku úplně zapomněl.</p>
+    </div>
+    <div class="pf"><span>Protokol přečten a podepsán bez námitek.</span><span>č. j. 719/2026-05</span></div>
+  </div>
+  <div class="runfoot"><span>PŘÍPAD 719 · Máme rádi Kapitol – Vánoční speciál 2026</span><span>Fiktivní dokument pro účely hry</span></div>
+</section>
+
+<!-- =================== LIST 6 – D02 VÝSLECHY 2/2 =================== -->
+<section class="page">
+  <div class="runhead"><span class="case"><i></i><b>PŘÍPAD 719</b> · Vyšetřovací spis</span><span>List 6 / 10</span></div>
+  <div class="doc-head">
+    <div class="t"><small>Protokoly o podání vysvětlení · podezřelí (2/2)</small><h2>Výslechy podezřelých</h2></div>
+    <div class="evtag">D02</div>
+  </div>
+
+  <div class="protocol">
+    <div class="ph">
+      <img src="../assets/portraits/richard-holan.svg" alt="">
+      <div class="meta"><b class="n">MUDr. Richard Holan</b>lékař, přítel rodiny<br>13. 12. 2026, 01:05–01:24 · salonek „Jasmín“<br>vyslýchá: kpt. E. Strnadová</div>
+      <span class="stamp sm">PODEZŘELÝ C</span>
+    </div>
+    <div class="pb">
+      <p class="q">Kde jste byl během videa a proslovu?</p>
+      <p class="a">U baru. Seděl jsem tam od dvaceti minut po desáté. Na to video jsem se dívat nemusel – o Viktorově firmě jsem toho za třicet let slyšel dost.</p>
+      <p class="q">Kamera vás ve 22:18 zachytila, jak se vracíte do salonku s koženou brašnou.</p>
+      <p class="a">Moje lékařská brašna. Nosím ji všude – tlakoměr, fonendoskop a moje vlastní prášky na tlak. Vzal jsem si ji z šatny. Jak vidíte, dnes se bohužel hodila.</p>
+      <p class="q">Dlužil jste panu Lánskému peníze?</p>
+      <p class="a">Nesmysl. Viktor a já jsme si nikdy nic nedlužili. Snad jen pár partií golfu.</p>
+      <p class="q">Popište, co se stalo ve 22:53.</p>
+      <p class="a">Viktor se u stolu chytil za hrudník a sesunul se ze židle. Okamžitě jsem začal s resuscitací a pokračoval, dokud nepřijela záchranka. Nebylo mu pomoci.</p>
+    </div>
+    <div class="pf"><span>Protokol přečten a podepsán bez námitek.</span><span>č. j. 719/2026-06</span></div>
+  </div>
+
+  <div class="protocol">
+    <div class="ph">
+      <img src="../assets/portraits/lucie-markova.svg" alt="">
+      <div class="meta"><b class="n">Lucie Marková</b>osobní asistentka oběti, organizátorka večírku<br>13. 12. 2026, 01:30–01:51 · salonek „Jasmín“<br>vyslýchá: por. J. Malý</div>
+      <span class="stamp sm">PODEZŘELÁ D</span>
+    </div>
+    <div class="pb">
+      <p class="q">Popište svůj pohyb od 22:30.</p>
+      <p class="a">Ve 22:35 jsem odešla do kuchyně zkontrolovat dezert – podával se hned po přípitku a šéfkuchař byl nervózní kvůli sorbetu. Celou dobu videa i proslovu jsem byla v kuchyni s panem Rybou, nikam jsem nechodila. Do sálu jsem se vrátila asi ve 22:48. Kamera na chodbě to přece musí potvrdit.</p>
+      <p class="q">Používala jste během večera přístupovou kartu?</p>
+      <p class="a">Jen svou, ORG-01 – odpoledne a pak kolem deváté, když jsem nesla ze skladu dárky do tomboly. Fungovala bez problémů. Cizí kartu jsem neměla.</p>
+      <p class="q">Kdo věděl, že pan Lánský připíjí whisky z vlastní sklenice?</p>
+      <p class="a">Asi všichni. Šampaňské nesnášel. Tu sklenici jsem ostatně odpoledne předávala barmanovi já.</p>
+      <p class="q">O čem s vámi chtěl pan Lánský v pondělí mluvit?</p>
+      <p class="a">O plánu akcí na příští rok. Byl to nejlepší šéf, jakého jsem kdy měla.</p>
+    </div>
+    <div class="pf"><span>Protokol přečten a podepsán bez námitek.</span><span>č. j. 719/2026-07</span></div>
+  </div>
+  <div class="runfoot"><span>PŘÍPAD 719 · Máme rádi Kapitol – Vánoční speciál 2026</span><span>Fiktivní dokument pro účely hry</span></div>
+</section>
+
+<!-- =================== LIST 7 – D03 SVĚDCI =================== -->
+<section class="page">
+  <div class="runhead"><span class="case"><i></i><b>PŘÍPAD 719</b> · Vyšetřovací spis</span><span>List 7 / 10</span></div>
+  <div class="doc-head">
+    <div class="t"><small>Úřední záznamy o vysvětlení · svědci z řad personálu hotelu</small><h2>Výpovědi svědků</h2></div>
+    <div class="evtag">D03</div>
+  </div>
+
+  <div class="protocol witness">
+    <div class="ph"><div class="meta"><b class="n">Marek Vondra, 29 let – barman</b>bar salonku Zimní zahrada · záznam 13. 12. 2026, 00:05</div><span class="stamp sm">SVĚDEK</span></div>
+    <div class="pb">
+      <p>Pan Lánský přišel k baru ve 22:31 a objednal si Glenfarclas pětadvacetiletou – jako vždycky do své křišťálové sklenice s monogramem, kterou nám odpoledne předala slečna Marková. Jedna kostka ledu, nikdy dvě. Hned u baru se napil a pochválil ji: „Konečně něco, co je starší než moje kravata.“ Pak se sklenicí v ruce odešel rovnou k pódiu. Šampaňské nepil nikdy, připíjel vždycky whisky – to ví každý, kdo s ním byl někdy na akci.</p>
+      <p>Pan doktor Holan seděl u baru od 22:20 až do konce proslovu a ani jednou se nezvedl. Během videa si koupil doutník a koňak a platil kartou na mém terminálu. Bar zůstal i během projekce osvětlený, měl jsem ho metr před sebou.</p>
+      <p>Slečna Marková nám už dopoledne výslovně řekla, že během projekce nesmí do sálu nikdo z obsluhy, ani služebními dveřmi, aby se nerušila atmosféra. Dodrželi jsme to.</p>
+    </div>
+  </div>
+
+  <div class="protocol witness">
+    <div class="ph"><div class="meta"><b class="n">Ondřej Brabec, 38 let – audiovizuální technik hotelu</b>režijní pult v salonku · záznam 13. 12. 2026, 00:12</div><span class="stamp sm">SVĚDEK</span></div>
+    <div class="pb">
+      <p>Pan Lánský přišel k pódiu se sklenicí asi ve 22:35, odložil ji na stolek vedle pódia a zkoušel se mnou mikrofon. Až do začátku videa stál přímo u toho stolku a nikdo jiný k pódiu nepřišel. Stolek tam nechala postavit slečna Marková – vedle služebních dveří, prý aby měl pan Lánský sklenici po ruce.</p>
+      <p>Ve 22:38:00 jsem zhasl a pustil video, pan Lánský si sedl ke stolu č. 1. V sále byla úplná tma, svítilo jen plátno a bar. Video trvá 4 minuty 10 sekund. Hned na začátku vypadl zvuk a pan Kovář, který stál celou dobu vedle mě u pultu, mi pomáhal přepojit kabel – měl jsem ho doslova na dosah ruky až do konce videa. Někdy v první polovině videa jsem koutkem oka zahlédl u pódia krátký pruh světla, jako když se otevřou služební dveře. Myslel jsem, že je to číšník.</p>
+      <p>Ve 22:42:10 jsem rozsvítil pódium. Pan Lánský vystoupil a mluvil asi čtyři minuty, celou dobu stál v plném světle přímo vedle stolku. Ve 22:46 vzal ze stolku svou sklenici, připil „na dalších třicet let“ a vypil ji.</p>
+    </div>
+  </div>
+
+  <div class="protocol witness">
+    <div class="ph"><div class="meta"><b class="n">Karel Ryba, 51 let – šéfkuchař</b>hotelová kuchyně · záznam 13. 12. 2026, 00:50</div><span class="stamp sm">SVĚDEK</span></div>
+    <div class="pb">
+      <p>Slečna Marková přišla do kuchyně vstupem personálu z hotelové chodby, asi ve 22:36, kvůli dezertu. Asi po dvou minutách řekla, že si musí zavolat, a vyšla zadními dveřmi do servisní chodby. Vrátila se za čtyři, možná pět minut a hned si šla umýt ruce, i když předtím na nic nesahala. Pak jsme spolu dotáhli sorbety a ve 22:48 odešla zpátky do sálu. Jinak v kuchyni od půl jedenácté nikdo cizí nebyl, jen moji lidé.</p>
+    </div>
+  </div>
+  <div class="runfoot"><span>PŘÍPAD 719 · Máme rádi Kapitol – Vánoční speciál 2026</span><span>Fiktivní dokument pro účely hry</span></div>
+</section>
+
+<!-- =================== LIST 8 – D04 KAMERY + D05 PŘÍSTUP =================== -->
+<section class="page">
+  <div class="runhead"><span class="case"><i></i><b>PŘÍPAD 719</b> · Vyšetřovací spis</span><span>List 8 / 10</span></div>
+  <div class="doc-head">
+    <div class="t"><small>Protokol o prohlídce kamerových záznamů · Grandhotel Aurelius</small><h2>Kamerový protokol</h2></div>
+    <div class="evtag">D04</div>
+  </div>
+  <p class="small muted" style="margin-bottom:2mm">Výběr záznamů 12. 12. 2026, 22:00–23:10 – pouze pohyby podezřelých a událostí souvisejících s případem. K1 = hotelová chodba 1. patro (hlavní vchod salonku a vstup personálu do kuchyně) · K2 = vstupní hala a recepce · K3 = servisní chodba – <b>mimo provoz od 28. 11. 2026 (porucha)</b>.</p>
+  <table class="grid cctv">
+    <tr><th style="width:17mm">Čas</th><th style="width:11mm">Kam.</th><th>Záznam</th></tr>
+    <tr><td class="t">22:04:12</td><td class="cam">K1</td><td>K. Lánská vychází ze salonku (směr toalety).</td></tr>
+    <tr><td class="t">22:10:48</td><td class="cam">K1</td><td>K. Lánská se vrací do salonku.</td></tr>
+    <tr><td class="t">22:14:05</td><td class="cam">K1</td><td>MUDr. R. Holan vychází ze salonku (směr šatna).</td></tr>
+    <tr><td class="t">22:18:31</td><td class="cam">K1</td><td>MUDr. R. Holan se vrací do salonku, v ruce nese koženou brašnu.</td></tr>
+    <tr><td class="t">22:35:40</td><td class="cam">K1</td><td>L. Marková vychází ze salonku.</td></tr>
+    <tr><td class="t">22:35:52</td><td class="cam">K1</td><td>L. Marková vstupuje vstupem personálu do kuchyně.</td></tr>
+    <tr><td class="t">22:37:05</td><td class="cam">K1</td><td>K. Lánská vychází ze salonku (směr výtah).</td></tr>
+    <tr><td class="t">22:37:52</td><td class="cam">K2</td><td>K. Lánská přichází do vstupní haly, sedá si ke krbu a telefonuje. <b>Nepřetržitě v záběru až do 22:47:10.</b></td></tr>
+    <tr><td class="t">22:47:10</td><td class="cam">K2</td><td>K. Lánská odchází z haly k výtahu.</td></tr>
+    <tr><td class="t">22:47:58</td><td class="cam">K1</td><td>K. Lánská vstupuje do salonku.</td></tr>
+    <tr><td class="t">22:48:08</td><td class="cam">K1</td><td>L. Marková vychází z kuchyně vstupem personálu.</td></tr>
+    <tr><td class="t">22:48:20</td><td class="cam">K1</td><td>L. Marková vstupuje do salonku.</td></tr>
+    <tr><td class="t">22:54:31</td><td class="cam">K1</td><td>Ing. D. Kovář vybíhá ze salonku; 22:55:08 (K2) u recepce žádá o přivolání záchranné služby.</td></tr>
+    <tr><td class="t">23:06:02</td><td class="cam">K1</td><td>Posádka záchranné služby vstupuje do salonku.</td></tr>
+  </table>
+  <p class="small" style="margin:1.6mm 0 0"><b>Souhrn:</b> V intervalu 22:20–22:54 hlavním vchodem salonku neprošli Ing. D. Kovář ani MUDr. R. Holan. Vstupem personálu do kuchyně prošla v intervalu 22:20–22:55 z hostů pouze L. Marková.</p>
+
+  <div class="doc-head" style="margin-top:3.5mm">
+    <div class="t"><small>Elektronický přístupový systém · výpis událostí</small><h2>Přístupový systém – dveře S1 a S2</h2></div>
+    <div class="evtag">D05</div>
+  </div>
+  <div class="cols-3-2">
+    <div>
+      <table class="grid acl">
+        <tr><th>Čas</th><th>Dveře</th><th>Událost</th><th>Karta</th></tr>
+        <tr><td class="t">19:41:10</td><td>S1</td><td>vstup kartou</td><td class="mono">PERS-14</td></tr>
+        <tr><td class="t">19:58:33</td><td>S1</td><td>odchod tlačítkem</td><td>–</td></tr>
+        <tr><td class="t">20:30:05</td><td>S1</td><td>vstup kartou</td><td class="mono">PERS-09</td></tr>
+        <tr><td class="t">20:52:47</td><td>S1</td><td>odchod tlačítkem</td><td>–</td></tr>
+        <tr><td class="t">21:09:30</td><td>S2</td><td>průchod kartou</td><td class="mono">ORG-01</td></tr>
+        <tr><td class="t">21:12:44</td><td>S1</td><td>vstup kartou</td><td class="mono">ORG-01</td></tr>
+        <tr><td class="t">21:47:02</td><td>S1</td><td>vstup kartou</td><td class="mono">PERS-14</td></tr>
+        <tr><td class="t">22:18:40</td><td>S1</td><td>odchod tlačítkem</td><td>–</td></tr>
+        <tr><td class="t">22:39:12</td><td>S1</td><td>vstup kartou</td><td class="mono"><b>ORG-02</b></td></tr>
+        <tr><td class="t">22:40:31</td><td>S1</td><td>odchod tlačítkem</td><td>–</td></tr>
+        <tr><td class="t">23:11:45</td><td>S1</td><td>vstup kartou</td><td class="mono">PERS-09</td></tr>
+      </table>
+      
+    </div>
+    <div>
+      <div class="box" style="padding:2.6mm 3mm">
+        <div class="caps small" style="font-weight:700;margin-bottom:1.4mm">Evidence vydaných karet – akce Lánský Capital</div>
+        <table class="grid" style="font-size:8.3pt;white-space:nowrap">
+          <tr><td class="mono"><b>ORG-01</b></td><td>Lucie Marková – organizátorka</td></tr>
+          <tr><td class="mono"><b>ORG-02</b></td><td>Ing. Daniel Kovář – zástupce klienta</td></tr>
+          <tr><td class="mono">AV-01</td><td>Ondřej Brabec – AV technik</td></tr>
+          <tr><td class="mono">PERS-09</td><td>Jana Krausová – číšnice</td></tr>
+          <tr><td class="mono">PERS-14</td><td>Petr Holub – číšník</td></tr>
+        </table>
+        <p class="small" style="margin:1.8mm 0 0"><b>Vstup kartou</b> = dveře otevřeny ze strany servisní chodby. <b>Odchod tlačítkem</b> = dveře otevřeny ze strany salonku. Karta ORG-02 nebyla do uzávěrky spisu vrácena ani nalezena.</p>
+        <p class="small" style="margin:1.4mm 0 0">Výpis 12. 12. 2026, 19:00–23:30 je <b>úplný</b>. Dveře S2: mezi 21:10 a 23:30 žádná událost.</p>
+      </div>
+    </div>
+  </div>
+  <div class="runfoot"><span>PŘÍPAD 719 · Máme rádi Kapitol – Vánoční speciál 2026</span><span>Fiktivní dokument pro účely hry</span></div>
+</section>
+
+<!-- =================== LIST 9 – D06 BAR + D07 LAB =================== -->
+<section class="page">
+  <div class="runhead"><span class="case"><i></i><b>PŘÍPAD 719</b> · Vyšetřovací spis</span><span>List 9 / 10</span></div>
+  <div class="doc-head">
+    <div class="t"><small>Doklady z pokladního systému baru Zimní zahrada</small><h2>Bonovací lístek a účtenka</h2></div>
+    <div class="evtag">D06</div>
+  </div>
+  <div style="display:flex;gap:9mm;align-items:flex-start;justify-content:center;margin:5mm 0 3mm">
+    <div class="receipt ticket">
+      <div class="c big">*** BON – BAR ***</div>
+      <div class="c">Zimní zahrada · tiskárna BAR-1</div>
+      <hr>
+      <div class="r"><span>Datum</span><span>12.12.2026</span></div>
+      <div class="r"><span>Čas</span><span><b>22:31:18</b></span></div>
+      <div class="r"><span>Obsluha</span><span>Marek V.</span></div>
+      <div class="r"><span>Stůl</span><span>1</span></div>
+      <div class="r"><span>Účet</span><span>LÁNSKÝ CAPITAL</span></div>
+      <hr>
+      <div class="r big"><span>1x Glenfarclas 25y</span><span>4cl</span></div>
+      <hr>
+      <div>POZN.: <b>DO VLASTNÍ SKLENICE „V.L.“</b></div>
+      <div>1 KOSTKA LEDU (NE 2!)</div>
+      <hr>
+      <div class="c">host: p. Lánský</div>
+      <div class="c">bon č. 0388</div>
+    </div>
+    <div class="receipt">
+      <div class="c logo">AURELIUS</div>
+      <div class="c">GRANDHOTEL AURELIUS s.r.o.</div>
+      <div class="c">Bar Zimní zahrada, Praha 1</div>
+      <div class="c">IČO 00719719 · DIČ CZ00719719</div>
+      <hr>
+      <div class="r"><span>Účtenka č.</span><span>004471</span></div>
+      <div class="r"><span>Pokladna</span><span>BAR-ZZ-02</span></div>
+      <div class="r"><span>Obsluha</span><span>Marek V.</span></div>
+      <div class="r"><span>Účet</span><span>samostatný</span></div>
+      <div class="r"><span>Host</span><span>MUDr. R. Holan</span></div>
+      <hr>
+      <div class="r"><span>1x Cohiba Siglo II</span><span>690,00</span></div>
+      <div class="r"><span>1x Hennessy XO 4cl</span><span>590,00</span></div>
+      <div class="r"><span>1x Perrier 0,33</span><span>95,00</span></div>
+      <hr>
+      <div class="r big"><span>CELKEM CZK</span><span>1 375,00</span></div>
+      <div class="r"><span>z toho DPH 21 %</span><span>238,64</span></div>
+      <hr>
+      <div class="r"><span>Platba</span><span>KARTA</span></div>
+      <div class="r"><span>VISA</span><span>**** **** **** 7719</span></div>
+      <div class="r"><span>Terminál</span><span>BAR-ZZ-02</span></div>
+      <div class="r"><span>Ověřeno</span><span>PIN</span></div>
+      <div class="r"><span>Datum</span><span>12.12.2026</span></div>
+      <div class="r"><span>Čas transakce</span><span><b>22:41:55</b></span></div>
+      <hr>
+      <div class="c">Děkujeme a přejeme</div>
+      <div class="c">krásné Vánoce!</div>
+    </div>
+  </div>
+
+  <div class="doc-head" style="margin-top:6mm">
+    <div class="t"><small>Forenzní laboratoř · oddělení toxikologie · fiktivní pracoviště</small><h2>Laboratorní zpráva</h2></div>
+    <div class="evtag">D07</div>
+  </div>
+  <div class="labhead"><span class="nm">PROTOKOL Č. TOX-719/26</span><span class="small">přijato 13. 12. 2026 02:15 · vydáno 13. 12. 2026 09:10</span></div>
+  <table class="grid">
+    <tr><th style="width:9mm">Vz.</th><th>Vzorek</th><th style="width:30mm">Výsledek</th></tr>
+    <tr><td>1</td><td>Křišťálová sklenice s monogramem „V. L.“ – zbytek nápoje cca 5 ml (stopa č. 1)</td><td class="pos">POZITIVNÍ</td></tr>
+    <tr><td>2</td><td>Láhev Glenfarclas 25 y.o. z baru salonku</td><td class="neg">negativní</td></tr>
+    <tr><td>3</td><td>Led ze zásobníku baru</td><td class="neg">negativní</td></tr>
+    <tr><td>4</td><td>Ostatní sklenice ze stolu č. 1 (8 ks)</td><td class="neg">negativní</td></tr>
+    <tr><td>5</td><td>Prázdná skleněná lahvička s kapátkem, 10 ml, z koše v servisní chodbě (stopa č. 12) – povrch otřen, bez použitelných otisků</td><td class="pos">POZITIVNÍ</td></tr>
+    <tr><td>6</td><td>Krev oběti</td><td class="pos">POZITIVNÍ</td></tr>
+  </table>
+  <div class="box" style="margin-top:3mm">
+    <p style="margin-bottom:1.4mm"><b>Závěr:</b> Příčinou smrti je otrava rychle působící toxickou látkou rostlinného původu, která byla přidána <b>přímo do sklenice oběti</b>. Látka není součástí žádného registrovaného léčivého přípravku.</p>
+    <p style="margin:0"><b>Nástup účinku:</b> první příznaky se dostavují <b>3 až 10 minut po požití</b>, nikdy později. Při kolapsu ve 22:53 tedy oběť jed požila <b>mezi 22:43 a 22:50</b>.</p>
+  </div>
+  <div class="runfoot"><span>PŘÍPAD 719 · Máme rádi Kapitol – Vánoční speciál 2026</span><span>Fiktivní dokument pro účely hry</span></div>
+</section>
+
+<!-- =================== LIST 10 – D08 TELEFONY =================== -->
+<section class="page">
+  <div class="runhead"><span class="case"><i></i><b>PŘÍPAD 719</b> · Vyšetřovací spis</span><span>List 10 / 10</span></div>
+  <div class="doc-head">
+    <div class="t"><small>Výpis z forenzní analýzy mobilních telefonů · výběr</small><h2>Zprávy z telefonů</h2></div>
+    <div class="evtag">D08</div>
+  </div>
+  <div class="two">
+    <div class="phone">
+      <div class="top"><span>Telefon oběti · V. Lánský</span><span>výběr 10.–12. 12.</span></div>
+
+      <div class="thread"><div class="who">Klára ❤</div>
+        <div class="daysep">čtvrtek 10. 12.</div>
+        <div class="msg out">Žádost o rozvod podal můj advokát včera. Předmanželská smlouva platí. A na večírku prosím žádné scény.<span class="ts">09:14</span></div>
+        <div class="msg in">Neboj. Budu se usmívat. Jako vždycky.<span class="ts">09:41</span></div>
+      </div>
+
+      <div class="thread"><div class="who">Daniel Kovář</div>
+        <div class="daysep">pátek 11. 12.</div>
+        <div class="msg out">Danieli, audit klientských účtů skončil. Chybí 14 milionů a všechny stopy vedou k tobě. Do pondělí to vysvětlíš, nebo jdu na policii.<span class="ts">16:40</span></div>
+        <div class="msg in">Viktore, to je omyl. Prosím, promluvme si zítra na večírku.<span class="ts">16:52</span></div>
+      </div>
+
+      <div class="thread"><div class="who">Lucie Marková</div>
+        <div class="daysep">pátek 11. 12.</div>
+        <div class="msg out">Lucie, v pondělí v 8:00 u mě. Vím o těch kopiích klientských smluv. A vím, čí jste dcera. Do té doby ani slovo nikomu.<span class="ts">18:02</span></div>
+        <div class="msg in">Rozumím, pane Lánský.<span class="ts">18:47</span></div>
+        <div class="daysep">sobota 12. 12.</div>
+        <div class="msg in">Sklenici s monogramem jsem předala barmanovi, stolek u pódia bude připravený. Video ve 22:38, přípitek hned po proslovu.<span class="ts">17:10</span></div>
+        <div class="msg out">Díky.<span class="ts">17:12</span></div>
+      </div>
+
+      <div class="thread" style="margin-bottom:0"><div class="who">Richard Holan</div>
+        <div class="daysep">sobota 12. 12.</div>
+        <div class="msg out">Richarde, 31. 12. je konečný termín. Tři miliony. Pak to předám advokátovi a o tvých dluzích se dozví celá Praha.<span class="ts">14:05</span></div>
+        <div class="msg in">Dej mi čas do jara. Prosím. Večer to probereme.<span class="ts">14:20</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="phone">
+        <div class="top"><span>Telefon K. Lánské</span><span>sobota 12. 12.</span></div>
+        <div class="thread" style="margin-bottom:0"><div class="who">JUDr. Tomáš Pešek – advokát</div>
+          <div class="msg in">Paní Lánská, mám pro Vás návrh postupu k rozvodu. Kdykoli dnes večer, jsem vzhůru.<span class="ts">21:58</span></div>
+          <div class="msg out">Jsem venku v hale, můžu mluvit. Opravdu nedostanu vůbec nic?<span class="ts">22:38</span></div>
+          <div class="call">📞 Příchozí hovor · JUDr. Pešek · <b>22:39:05 – 22:45:17</b> (6 min 12 s)</div>
+          <div class="msg in">Hlavně nic nepodepisujte. Zítra v 10:00 u mě v kanceláři.<span class="ts">22:46</span></div>
+          <div class="msg out">Děkuji. Budu tam.<span class="ts">22:46</span></div>
+        </div>
+      </div>
+      <div class="note" style="margin-top:5mm">
+        <b>Poznámka analytika:</b> Zprávy jsou uvedeny v původním znění. Telefony L. Markové, D. Kováře a MUDr. Holana neobsahují v rozhodném čase (22:30–22:55) žádnou odeslanou zprávu ani uskutečněný hovor.
+      </div>
+      <div class="box" style="margin-top:5mm">
+        <div class="caps small" style="font-weight:700;margin-bottom:1.6mm">Poznámky týmu</div>
+        <div style="height:44mm;background:repeating-linear-gradient(#fff 0 7.4mm,#cdbfa8 7.4mm 7.65mm)"></div>
+      </div>
+    </div>
+  </div>
+  <div class="runfoot"><span>PŘÍPAD 719 · Máme rádi Kapitol – Vánoční speciál 2026</span><span>Fiktivní dokument pro účely hry</span></div>
+</section>
+
+</body>
+</html>

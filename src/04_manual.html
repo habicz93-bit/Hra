@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><title>Případ 719 – Moderátorský manuál</title>
+<link rel="stylesheet" href="../assets/case.css">
+<style>
+  .page { padding-top: 20mm; }
+  h2.s { font-size: 14pt; border-bottom: .5mm solid var(--ink); padding-bottom: 1.4mm; margin: 5mm 0 2.6mm; }
+  ol.steps, ul.tight { margin: 0; padding-left: 5mm; } ol.steps li, ul.tight li { margin-bottom: 1.3mm; }
+  .say { font-family: 'Playfair Display', serif; font-style: italic; font-size: 10.6pt; border-left: 1mm solid var(--wine); padding-left: 3mm; margin: 2mm 0; }
+  .chk li { list-style: none; position: relative; padding-left: 6mm; } .chk { padding-left: 0 !important; }
+  .chk li::before { content: ''; position: absolute; left: 0; top: .8mm; width: 3.4mm; height: 3.4mm; border: .4mm solid var(--ink); }
+  .min td:first-child { font-family: 'Courier Prime', monospace; font-weight: 700; white-space: nowrap; width: 22mm; }
+  .cover-m { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: .8mm solid var(--ink); padding-bottom: 3mm; margin-bottom: 4mm; }
+  .cover-m h1 { font-size: 30pt; }
+  .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+  .flow div { border: .4mm solid var(--ink); padding: 2.4mm 3mm; font-size: 8.8pt; background: var(--paper); }
+  .flow div b { display: block; font-family: 'Oswald', sans-serif; letter-spacing: .1em; font-size: 9pt; margin-bottom: 1mm; }
+</style></head><body>
+
+<section class="page">
+  <div class="runhead"><span class="case"><i></i><b>PŘÍPAD 719</b> · Moderátorský manuál</span><span>1 / 3</span></div>
+  <div class="cover-m"><div><div class="caps small" style="color:var(--wine);font-weight:700">Máme rádi Kapitol · Vánoční speciál 2026 · Velké finále</div><h1 style="font-size:26pt">Moderátorský manuál</h1></div><span class="stamp sm" style="margin-bottom:2mm">JEN PRO ORGANIZÁTORY</span></div>
+  <p><b>Disciplína:</b> detektivní finále PŘÍPAD 719 · <b>2 týmy</b> po ~5 hráčích · <b>10 minut</b> vyšetřování · jediná hodnocená otázka <b>„Kdo je vrah?“</b> · výhra <b>3 000 bodů a poslední území OZ 719</b>. Správnou odpověď najdete jen v dokumentu <i>03 Tajné řešení</i>.</p>
+
+  <h2 class="s">Co vytisknout (A4, měřítko 100 %, jednostranně)</h2>
+  <table class="grid">
+    <tr><th>Soubor</th><th>Kolik</th><th>Pro koho</th></tr>
+    <tr><td>01_vysetrovaci_spis.pdf (10 listů)</td><td><b>2×</b></td><td>každý tým 1 sadu do obálky – barevně nebo černobíle</td></tr>
+    <tr><td>02_odpovedni_formular.pdf (list Tým 1 + Tým 2)</td><td><b>1×</b> (+1 záložní)</td><td>každý tým svůj list do obálky</td></tr>
+    <tr><td>07_dodatecne_indicie_MODERATOR.pdf</td><td><b>1×</b></td><td>moderátor – rozstřel (2. a 3. kolo), rozstříhat dle pokynů</td></tr>
+    <tr><td>03_tajne_reseni_MODERATOR.pdf</td><td>1×</td><td>jen moderátor – nikdy nedávat k obálkám</td></tr>
+    <tr><td>04_moderatorsky_manual.pdf</td><td>1×</td><td>moderátor a režie</td></tr>
+  </table>
+  <p class="small muted" style="margin-top:1.4mm">Tisk bez okrajů není nutný – stránky mají vlastní bezpečné okraje. Při černobílém tisku zůstává vše čitelné (barva je jen doplňková).</p>
+
+  <h2 class="s">Příprava obálek (den předem)</h2>
+  <ul class="tight chk">
+    <li>2 velké obálky C4, na každé nálepka „PŘÍPAD 719 · TÝM 1“ / „TÝM 2“. Obálky zalepit.</li>
+    <li>Do každé: spis seřazený list 1–10 (<b>nesešívat</b> – týmy si listy rozdělí) + formulář svého týmu.</li>
+    <li>Zkontrolovat, že obě sady jsou kompletní a totožné (10 listů, D01–D08) a že v nich není řešení ani dodatečné indicie.</li>
+    <li>Ke každému stolu 2 propisky. Stoly týmů od sebe aspoň 4 m, ať se neslyší.</li>
+    <li>Moderátor: tajné řešení, tento manuál, obálka „DODATEČNÉ INDICIE“ (07), hodinky nebo pohled na časomíru.</li>
+    <li>Režie: otevřená obrazovka <i>06_tv_finale/obrazovka.html</i> na projektoru a <i>rezie.html</i> na notebooku režie (viz specifikace).</li>
+  </ul>
+
+  <h2 class="s">Minutáž</h2>
+  <table class="grid min">
+    <tr><td>0:00</td><td>Obrazovka 1 <b>Úvod</b> – fanfára, moderátor uvádí finále (1 min).</td></tr>
+    <tr><td>1:00</td><td>Obrazovka 2 <b>Představení případu</b> – moderátor čte úvod, rozdá obálky (zavřené) (2 min).</td></tr>
+    <tr><td>3:00</td><td>Povel „Otevřete obálky!“ → obrazovka 3 <b>Vyšetřování</b>, <b>start časomíry 10:00</b>.</td></tr>
+    <tr><td>13:00</td><td>Konec času → obrazovka 4 <b>Uzavření</b>, kontrola odevzdání (1 min).</td></tr>
+    <tr><td>14:00</td><td>Obrazovka 5 <b>Odhalení</b> podle scénáře (4–5 min).</td></tr>
+    <tr><td>19:00</td><td>Vyhlášení vítěze, OZ 719 + 3 000 bodů. <i>(Při rozstřelu +4 až 6 min.)</i></td></tr>
+  </table>
+  <div class="runfoot"><span>PŘÍPAD 719 · Moderátorský manuál</span><span>Fiktivní případ pro účely hry</span></div>
+</section>
+
+<section class="page">
+  <div class="runhead"><span class="case"><i></i><b>PŘÍPAD 719</b> · Moderátorský manuál</span><span>2 / 3</span></div>
+  <h2 class="s" style="margin-top:0">Zahájení disciplíny</h2>
+  <div class="say">„Dámy a pánové, přichází poslední disciplína večera. Ve hře zbývá jediné území – OZ 719 – a 3 000 bodů. Žádné vědomostní otázky. Tentokrát budete vyšetřovat vraždu.“</div>
+  <div class="say">„Sobota 12. prosince, Grandhotel Aurelius. Vánoční večírek investiční skupiny Lánský Capital. Ve 22:46 zakladatel firmy Viktor Lánský připíjí na dalších třicet let. O sedm minut později je mrtvý. Laboratoř potvrdila jed. Podezřelí jsou čtyři – a každý z nich měl důvod.“</div>
+  <div class="say">„V obálce máte kompletní vyšetřovací spis. Všechno, co potřebujete, je uvnitř. Máte deset minut a jednu jedinou odpověď: kdo je vrah? Odevzdat můžete jen jednou. Když budou mít pravdu oba týmy, vyhrává ten, kdo odevzdal dřív.“</div>
+  <div class="say">„Detektivové… otevřete obálky!“</div>
+  <p class="small"><b>Pravidla nahlas:</b> (1) jedno jméno, jeden formulář, odpověď je definitivní; (2) nesmí se používat telefony ani rozmlouvat s druhým týmem; (3) dokumenty se mohou rozdělit, psát do nich je dovoleno; (4) moderátor neodpovídá na otázky k obsahu – „všechno je ve spisu“.</p>
+
+  <h2 class="s">Kdy zapnout časomíru</h2>
+  <p>Režie spouští časomíru <b>přesně na povel „otevřete obálky“</b> (tlačítko <i>START</i> v režii, klávesa <b>Mezerník</b>). Při technickém problému lze časomíru pozastavit (<i>PAUZA</i>) – vždy pro oba týmy současně. V posledních 60 s obrazovka zčervená, posledních 10 s odpočet zvukem.</p>
+
+  <h2 class="s">Jak přijímat odpovědi</h2>
+  <ol class="steps">
+    <li>Tým zvedne ruku / jeden zástupce přinese <b>přeložený</b> formulář moderátorovi.</li>
+    <li>Moderátor zkontroluje, že je označeno <b>právě jedno</b> jméno (jinak formulář vrátí – čas běží dál).</li>
+    <li>Moderátor nahlas: „Tým 1 odevzdal!“ a do pole na formuláři zapíše čas z časomíry a pořadí (1./2.).</li>
+    <li>Režie stiskne <i>ODEVZDÁNO</i> u týmu (čas se uloží automaticky) a <b>skrytě</b> zadá zvolené jméno. Na veřejné obrazovce se ukáže jen „ODEVZDÁNO“, nikdy jméno.</li>
+    <li>Moderátor formulář <b>neotvírá veřejně</b> a nedává najevo, zda je správně. Odpovědi se odhalí až v kroku 5 scénáře.</li>
+    <li>Po odevzdání tým dál sedí, ale do formuláře už nezasahuje. Pokud oba týmy odevzdají dříve, lze časomíru ukončit (<i>UKONČIT</i>).</li>
+  </ol>
+  <p class="small"><b>Konec času:</b> zazní gong. Tým, který ještě neodevzdal, má <b>15 s</b> na předání formuláře. Bez formuláře = nesprávná odpověď.</p>
+
+  <h2 class="s">Vyhodnocení</h2>
+  <div class="flow">
+    <div><b>JEDEN TÝM SPRÁVNĚ</b>Vyhrává tento tým. OZ 719 + 3 000 bodů.</div>
+    <div><b>OBA SPRÁVNĚ</b>Vyhrává tým s dřívějším platným odevzdáním (pořadí zapsané moderátorem / režií).</div>
+    <div><b>OBA ŠPATNĚ</b>Neodhalovat pachatele! Hned následuje rozstřel – 2. kolo (další strana).</div>
+  </div>
+  <p class="small" style="margin-top:2mm">V režii vyberte výsledek až po otevření formulářů. Postupné vylučování nevinných na obrazovce lze odehrát i při rozstřelu – ale <b>jméno vraha se ukáže až po rozhodnutí</b>.</p>
+  <div class="runfoot"><span>PŘÍPAD 719 · Moderátorský manuál</span><span>Fiktivní případ pro účely hry</span></div>
+</section>
+
+<section class="page">
+  <div class="runhead"><span class="case"><i></i><b>PŘÍPAD 719</b> · Moderátorský manuál</span><span>3 / 3</span></div>
+  <h2 class="s" style="margin-top:0">Co dělat, když nikdo neuspěje – rozstřel</h2>
+  <p>Cíl: rozhodnout férově, rychle a bez náhodného tipování. Každá další indicie je silnější; o vítězi rozhoduje <b>správnost a teprve pak rychlost</b>.</p>
+  <ol class="steps">
+    <li><b>Oznámení:</b> „Oba týmy se mýlily. Vrah je stále mezi námi.“ Neříkejte, kdo vrahem není ani je – každý tým ví jen, že jeho vlastní tip byl špatný.</li>
+    <li><b>2. kolo – Dodatečná indicie č. 1</b> (07, list 1 + formuláře na listu 2): rozdejte oběma týmům současně, režie ji zobrazí na obrazovce, moderátor ji přečte. Časomíra <b>3:00</b>.</li>
+    <li>Tým smí odevzdat jedno jméno na formuláři 2. kola. <b>Jméno z 1. kola zvolit nesmí</b> (moderátor kontroluje).</li>
+    <li>Vyhodnocení jako v 1. kole: jeden správně → vítěz; oba správně → dřívější odevzdání; oba špatně → 3. kolo.</li>
+    <li><b>3. kolo – Dodatečná indicie č. 2</b> (07, list 3 + formuláře na listu 4): rozhodující důkaz. Časomíra <b>1:00</b>. Vyhrává <b>první správně odevzdaný</b> formulář 3. kola.</li>
+    <li><b>Krajní případ</b> (oba znovu špatně nebo zcela současné odevzdání): rozstřelová otázka ze spisu – „V kolik hodin, minut a sekund otevřela karta ORG-02 služební dveře?“ (správně <b>22:39:12</b>). Odpovídá první tým, který se přihlásí zvednutím ruky; při chybě odpovídá druhý tým. Vítěz je tak vždy právě jeden.</li>
+  </ol>
+  <p class="note small">OZ 719 a všech 3 000 bodů získává vždy <b>právě jeden tým</b>. Body se nedělí.</p>
+
+  <h2 class="s">Vyhlášení vítěze</h2>
+  <ol class="steps">
+    <li>Po odhalení vraha (krok 4 scénáře) režie zobrazí tipy obou týmů – správný zezelená, špatný zčervená.</li>
+    <li>Moderátor: „Poslední území OZ 719 a 3 000 bodů získává… <b>tým ___</b>!“ – režie spustí obrazovku vítěze (<i>VYHLÁSIT VÍTĚZE</i>).</li>
+    <li>Předání území na herní mapě v hlavní aplikaci soutěže (zápis +3 000 bodů dle vašeho postupu).</li>
+  </ol>
+
+  <h2 class="s">Časté situace</h2>
+  <ul class="tight">
+    <li><b>Hráči se ptají na obsah spisu:</b> „Všechno, co potřebujete, je ve spisu.“ Smíte jen vysvětlit, kde je co (např. co je D05).</li>
+    <li><b>Chybí list ve spisu:</b> vyměnit za záložní sadu, druhému týmu přidat stejný čas.</li>
+    <li><b>Tým označil dvě jména:</b> před koncem času vrátit k opravě, po konci času = neplatné.</li>
+    <li><b>Technika selže:</b> moderátor měří čas na mobilu, odhalení přečte ze scénáře – nic z obrazovek není pro hru nezbytné.</li>
+    <li><b>Spor o pořadí:</b> rozhoduje pořadí, v jakém moderátor formuláře fyzicky převzal (zapsáno na formulářích).</li>
+  </ul>
+  <div class="runfoot"><span>PŘÍPAD 719 · Moderátorský manuál</span><span>Fiktivní případ pro účely hry</span></div>
+</section>
+</body></html>

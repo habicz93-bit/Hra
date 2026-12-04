@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><title>Případ 719 – Specifikace TV obrazovek</title>
+<link rel="stylesheet" href="../assets/case.css">
+<style>
+  .page { padding-top: 20mm; }
+  h2.s { font-size: 14pt; border-bottom: .5mm solid var(--ink); padding-bottom: 1.4mm; margin: 5mm 0 2.6mm; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .shots figure { margin: 0; } .shots img { width: 100%; display: block; border: .3mm solid #111; }
+  .shots figcaption { font-size: 8.2pt; margin-top: 1mm; }
+  pre { font-family: 'Courier Prime', monospace; font-size: 8.3pt; background: #f4efe6; border: .3mm solid var(--line); padding: 2.6mm 3mm; margin: 0; white-space: pre-wrap; line-height: 1.32; }
+  ul.tight, ol.tight { margin: 0; padding-left: 5mm; } ul.tight li, ol.tight li { margin-bottom: 1mm; }
+  code { font-family: 'Courier Prime', monospace; background: #f4efe6; padding: 0 1mm; }
+</style></head><body>
+
+<section class="page">
+  <div class="runhead"><span class="case"><i></i><b>PŘÍPAD 719</b> · Televizní finále</span><span>Specifikace 1 / 4</span></div>
+  <div class="doc-head"><div class="t"><small>Soubor 6 · grafický návrh a technická specifikace</small><h2>TV obrazovky – Velké finále</h2></div><div class="evtag plain">06_tv_finale</div></div>
+  <p>Modul pro poslední disciplínu soutěže <b>Máme rádi Kapitol – Vánoční speciál 2026</b>. Nejde o novou hlavní hru – je to samostatný, hotový a odzkoušený <b>modul finále</b>, který lze spustit vedle stávající aplikace nebo do ní vložit (str. 4). Funguje offline, bez serveru a bez instalace (stačí Chrome / Edge / Firefox).</p>
+
+  <h2 class="s">Soubory</h2>
+  <table class="grid">
+    <tr><th>Soubor</th><th>Účel</th></tr>
+    <tr><td class="mono">obrazovka.html</td><td>Veřejná obrazovka 1920 × 1080 (projektor / TV). Automaticky se přizpůsobí libovolnému rozlišení 16:9. Klávesa <b>F</b> = celá obrazovka. Jedno kliknutí zapne zvuk.</td></tr>
+    <tr><td class="mono">rezie.html</td><td>Ovládací pult režie: fáze, časomíra, odevzdání, skryté zadání odpovědí, vyhodnocení, odhalení krok za krokem, rozstřel, náhled veřejné obrazovky.</td></tr>
+    <tr><td class="mono">case719-core.js</td><td>Sdílené jádro: veřejná data případu (bez řešení), model stavu, synchronizace, formát času, zvuky (WebAudio, bez souborů).</td></tr>
+    <tr><td class="mono">img/, fonts/</td><td>Portréty (SVG) a písma (WOFF2) – vše lokálně, žádné externí odkazy.</td></tr>
+    <tr><td class="mono">nahledy/</td><td>Snímky obrazovek z ověřovacího běhu (viz str. 2).</td></tr>
+  </table>
+
+  <h2 class="s">Zapojení na akci</h2>
+  <ol class="tight">
+    <li>Notebook režie + projektor jako <b>rozšířená plocha</b> (ne zrcadlení!).</li>
+    <li>Na notebooku otevřít <code>rezie.html</code>, tlačítkem „Otevřít veřejnou obrazovku“ otevřít <code>obrazovka.html</code>, přetáhnout na projektor, stisknout <b>F</b> a jednou kliknout (zvuk).</li>
+    <li>Obě okna musí běžet <b>ve stejném prohlížeči na stejném počítači</b> (synchronizace přes BroadcastChannel + localStorage, latence &lt; 50 ms). Zavření a znovuotevření obrazovky stav obnoví.</li>
+    <li>Zvuk projektoru / PA připojit k notebooku. Zvuky: gong (konec času), tik (posledních 10 s), úder (vyřazení), fanfára (odhalení, vítěz).</li>
+  </ol>
+
+  <h2 class="s">Ochrana řešení</h2>
+  <ul class="tight">
+    <li>Jméno pachatele, texty odhalení a tipy týmů jsou <b>pouze v <code>rezie.html</code></b>. Veřejný stav je obrazovce posílán bez nich.</li>
+    <li>Data vyřazení / vraha se do veřejného stavu zapíší až stiskem příslušného kroku odhalení. Tipy týmů až krokem „Ukázat tipy týmů“.</li>
+    <li>Před odhalením vraha režie varuje, pokud tým ještě neodevzdal nebo pokud se oba týmy mýlí (pak se podle pravidel jde do rozstřelu a vrah se neodhaluje).</li>
+    <li>Ověřeno automatickým testem: na veřejné obrazovce se před krokem 4 neobjeví označení „VRAH“ ani tipy týmů.</li>
+  </ul>
+  <div class="runfoot"><span>PŘÍPAD 719 · Specifikace TV obrazovek</span><span>1920 × 1080 · offline</span></div>
+</section>
+
+<section class="page">
+  <div class="runhead"><span class="case"><i></i><b>PŘÍPAD 719</b> · Televizní finále</span><span>Specifikace 2 / 4</span></div>
+  <h2 class="s" style="margin-top:0">Obrazovky (snímky z ověřovacího běhu)</h2>
+  <div class="shots">
+    <figure><img src="../vystupy/06_tv_finale/nahledy/tv-1intro.png"><figcaption><b>1 Úvod</b> – VELKÉ FINÁLE · PŘÍPAD 719 · 3 000 BODŮ · OZ 719, běžící páska.</figcaption></figure>
+    <figure><img src="../vystupy/06_tv_finale/nahledy/tv-2case.png"><figcaption><b>2 Představení případu</b> – oběť, fakta, blikající pokyn „obálky otevřete až na povel“.</figcaption></figure>
+    <figure><img src="../vystupy/06_tv_finale/nahledy/tv-3inv.png"><figcaption><b>3 Vyšetřování</b> – odpočet 10:00, čtyři podezřelí, stav týmů. Poslední minuta červeně.</figcaption></figure>
+    <figure><img src="../vystupy/06_tv_finale/nahledy/tv-4closed.png"><figcaption><b>4 Uzavření</b> – konec času, razítko „oba týmy odevzdaly“ / „čekáme na odpověď“.</figcaption></figure>
+    <figure><img src="../vystupy/06_tv_finale/nahledy/tv-5rev4.png"><figcaption><b>5 Odhalení</b> – postupné vyřazení tří nevinných s důvodem, pak VRAH a tři klíčové důkazy.</figcaption></figure>
+    <figure><img src="../vystupy/06_tv_finale/nahledy/tv-5rev5.png"><figcaption><b>5 Odhalení – tipy týmů</b> – správný tip zeleně ✓, špatný přeškrtnutý.</figcaption></figure>
+    <figure><img src="../vystupy/06_tv_finale/nahledy/tv-6win.png"><figcaption><b>6 Vítěz</b> – název týmu, OZ 719, +3 000 bodů, konfety, fanfára.</figcaption></figure>
+    <figure><img src="../vystupy/06_tv_finale/nahledy/tv-7clue.png"><figcaption><b>Rozstřel</b> – dodatečná indicie přes obrazovku „Rozstřel · 2. kolo“.</figcaption></figure>
+  </div>
+  <div class="runfoot"><span>PŘÍPAD 719 · Specifikace TV obrazovek</span><span>1920 × 1080 · offline</span></div>
+</section>
+
+<section class="page">
+  <div class="runhead"><span class="case"><i></i><b>PŘÍPAD 719</b> · Televizní finále</span><span>Specifikace 3 / 4</span></div>
+  <h2 class="s" style="margin-top:0">Ovládání režie</h2>
+  <div style="display:grid;grid-template-columns:1fr 64mm;gap:5mm;align-items:start">
+    <table class="grid">
+      <tr><th>Akce</th><th>Ovládání</th></tr>
+      <tr><td>Přepnout fázi 1–6</td><td>tlačítka fází / klávesy <b>1</b>–<b>6</b></td></tr>
+      <tr><td>Start / pauza časomíry</td><td><b>Mezerník</b> / START, PAUZA (start přepne na fázi 3)</td></tr>
+      <tr><td>Ukončit vyšetřování předčasně</td><td>UKONČIT → fáze 4 + gong</td></tr>
+      <tr><td>Nastavit / upravit čas</td><td>10:00 · 3:00 · 1:00 · ±30 s · Reset</td></tr>
+      <tr><td>Tým odevzdal</td><td><b>Q</b> (Tým 1) / <b>P</b> (Tým 2) – uloží čas a pořadí</td></tr>
+      <tr><td>Zadat odpověď týmu (skrytě)</td><td>klik na jméno A–D pod týmem; tipy z dřívějších kol jsou zablokované</td></tr>
+      <tr><td>Odhalení – další / předchozí krok</td><td><b>→</b> / <b>←</b>, nebo tlačítka kroků 0–5</td></tr>
+      <tr><td>Rozstřel</td><td>2. kolo / 3. kolo (nastaví čas, vynuluje odevzdání, ukáže indicii)</td></tr>
+      <tr><td>Indicie na obrazovku</td><td>Zobrazit D09 / D10 / Skrýt</td></tr>
+      <tr><td>Vyhlásit vítěze</td><td>VYHLÁSIT VÍTĚZE (automaticky dle pravidel, nebo ruční volba)</td></tr>
+      <tr><td>Nová hra</td><td>Vynulovat celou hru (s potvrzením)</td></tr>
+    </table>
+    <figure style="margin:0"><img src="../vystupy/06_tv_finale/nahledy/tv-rezie.png" style="width:100%;border:.3mm solid #111"><figcaption class="small">Pult režie s náhledem veřejné obrazovky.</figcaption></figure>
+  </div>
+
+  <h2 class="s">Pravidla vyhodnocení v režii</h2>
+  <ul class="tight small">
+    <li>Pořadí odevzdání = pořadí stisku ODEVZDÁNO v daném kole (odpovídá fyzickému převzetí formuláře).</li>
+    <li>Jeden správně → vítěz. Oba správně → dřívější odevzdání. Oba špatně → režie ukáže „ROZSTŘEL“ a doporučí další kolo; vrah se neodhaluje.</li>
+    <li>3. kolo: první správné odevzdání vyhrává. Krajní případ → rozstřelová otázka z manuálu, vítěze pak režie zvolí ručně.</li>
+  </ul>
+
+  <h2 class="s">Model veřejného stavu</h2>
+<pre>{
+  v: 1,
+  phase: 'intro' | 'case' | 'investigation' | 'closed' | 'reveal' | 'winner',
+  round: 1 | 2 | 3,
+  timer: { duration: ms, remaining: ms, running: bool, endsAt: epoch_ms },
+  teams: [ { name, status: 'investigating'|'submitted', submittedAt: ms, order: 1|2 } ×2 ],
+  clue: null | { tag: 'D09', title, html },
+  reveal: { step: 0–5,
+            eliminated: [ { id: 'A'|'B'|'C', stamp, why } ],       // plní se postupně
+            culprit: null | { id, line, proofs: [[titulek, text]] }, // až krok 4
+            answers: null | [ { team, round, answer, correct } ] },  // až krok 5
+  winner: null | { team: 0|1, name },
+  sound: čítač, soundName: 'gong'|'tick'|'hit'|'reveal'|'win'|'submit',
+  updated: epoch_ms
+}</pre>
+  <p class="small" style="margin-top:1.6mm">Časomíra se nepřenáší každou sekundu: obrazovka si zbývající čas počítá z <code>endsAt</code> – odpočet je plynulý i při zpoždění zpráv. Tajný stav režie (odpovědi, časy) je v <code>localStorage['case719.private']</code> – přežije obnovení stránky.</p>
+  <div class="runfoot"><span>PŘÍPAD 719 · Specifikace TV obrazovek</span><span>1920 × 1080 · offline</span></div>
+</section>
+
+<section class="page">
+  <div class="runhead"><span class="case"><i></i><b>PŘÍPAD 719</b> · Televizní finále</span><span>Specifikace 4 / 4</span></div>
+  <h2 class="s" style="margin-top:0">Integrace do stávající aplikace</h2>
+  <p><b>Varianta A – vedle aplikace (doporučeno, nulová integrace).</b> Před finále přepnout projektor z hlavní aplikace na okno <code>obrazovka.html</code>; po vyhlášení zpět. Výsledek (OZ 719, +3 000 bodů) zapsat v hlavní aplikaci obvyklým způsobem.</p>
+  <p><b>Varianta B – vložení přes iframe.</b> Zkopírovat složku <code>06_tv_finale</code> do statických souborů aplikace (např. <code>/finale719/</code>) a v aplikaci zobrazit:</p>
+<pre>&lt;iframe src="/finale719/obrazovka.html" style="position:fixed;inset:0;width:100vw;height:100vh;border:0"&gt;&lt;/iframe&gt;</pre>
+  <p class="small">Režie běží jako <code>/finale719/rezie.html</code> ve stejném prohlížeči (stejný origin). Výsledek lze předat zpět aplikaci posluchačem:</p>
+<pre>const bc = new BroadcastChannel('case719');
+bc.onmessage = (e) =&gt; {
+  if (e.data.type === 'state' &amp;&amp; e.data.state.phase === 'winner') {
+    const w = e.data.state.winner;   // { team: 0|1, name }
+    app.assignTerritory('OZ 719', w.name); app.addPoints(w.name, 3000);   // ← vaše API
+  }
+};</pre>
+  <p><b>Varianta C – řízení z vaší režie / přes síť.</b> Obrazovka čte stav jen přes funkci <code>createBus(onState)</code> v <code>case719-core.js</code>. Pro ovládání z jiného zařízení stačí nahradit tělo <code>publish()</code> / příjem zprávou z vašeho WebSocketu (stejný JSON stav, viz str. 3). Rendering obrazovky není potřeba měnit.</p>
+
+  <h2 class="s">Grafický systém obrazovek</h2>
+  <table class="grid">
+    <tr><th>Prvek</th><th>Specifikace</th></tr>
+    <tr><td>Plátno</td><td>1920 × 1080, škálováno do okna (letterbox), tmavý radiální gradient #2a1215 → #050404, jemné řádky a zrno</td></tr>
+    <tr><td>Barvy</td><td>vínová #8e1f2c / #b3333f · zlatá #c9a45c · krémová #efe5d3 · tlumená #8f8273 · úspěch #3f9a62</td></tr>
+    <tr><td>Písma</td><td>Playfair Display 900 (titulky), Oswald 500/700 (štítky, časomíra), Inter (text), Courier Prime (indicie)</td></tr>
+    <tr><td>Časomíra</td><td>Oswald 700, 270 px, tabulární číslice; ≤ 60 s červená + pulz; tik posledních 10 s</td></tr>
+    <tr><td>Animace</td><td>prolnutí scén 0,9 s; razítka „NEVINEN / VRAH“ s pružným dopadem; konfety u vítěze</td></tr>
+    <tr><td>Čitelnost</td><td>nejmenší text 19 px při 1080p (≈ čitelné z 8 m na plátně 3 m); kontrast textu ≥ 4,5:1</td></tr>
+  </table>
+
+  <h2 class="s">Kontrolní seznam před vysíláním</h2>
+  <ul class="tight small">
+    <li>Režie i obrazovka otevřené, projektor jako rozšířená plocha, obrazovka v režimu celé obrazovky (F).</li>
+    <li>Zvuk povolen kliknutím, ozvučení otestováno (např. krok odhalení 0 → tik).</li>
+    <li>Názvy týmů vyplněné v režii shodně s formuláři.</li>
+    <li>„Vynulovat celou hru“ provedeno po zkoušce – časomíra 10:00, fáze 1.</li>
+    <li>Monitor režie otočen od publika.</li>
+  </ul>
+  <div class="runfoot"><span>PŘÍPAD 719 · Specifikace TV obrazovek</span><span>1920 × 1080 · offline</span></div>
+</section>
+</body></html>

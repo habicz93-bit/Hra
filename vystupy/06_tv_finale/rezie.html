@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Případ 719 – REŽIE</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root { --bg: #141213; --panel: #1f1c1d; --line: #3a3436; --txt: #eee6da; --mute: #9a8f84; --wine: #a62a37; --gold: #c9a45c; --ok: #3f9a62; --warn: #d08a2a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--txt); font-family: 'InterW', 'Inter', system-ui, sans-serif; font-size: 14px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 10px 18px; background: #0c0a0b; border-bottom: 2px solid var(--wine); }
+  header h1 { margin: 0; font-family: 'Oswald', sans-serif; font-size: 20px; letter-spacing: .2em; font-weight: 500; }
+  header h1 b { color: var(--wine); }
+  header .secret { color: #ffb3ba; font-size: 12px; letter-spacing: .08em; }
+  main { display: grid; grid-template-columns: 1.05fr 1fr; gap: 14px; padding: 14px; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; }
+  h2 { margin: 0 0 10px; font-family: 'Oswald', sans-serif; font-weight: 500; letter-spacing: .18em; font-size: 13px; color: var(--gold); text-transform: uppercase; display: flex; justify-content: space-between; }
+  button { font: inherit; background: #2c2729; color: var(--txt); border: 1px solid #4a4245; border-radius: 6px; padding: 8px 12px; cursor: pointer; }
+  button:hover { border-color: var(--gold); }
+  button.on { background: var(--wine); border-color: var(--wine); color: #fff; }
+  button.big { font-size: 16px; padding: 12px 18px; font-weight: 700; }
+  button.primary { background: var(--gold); color: #111; border-color: var(--gold); font-weight: 700; }
+  button.danger { border-color: #7a2b33; color: #ffb3ba; }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  .phases { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .phases button { padding: 10px 4px; font-size: 12.5px; }
+  .phases button small { display: block; color: var(--mute); font-size: 10.5px; }
+  .phases button.on small { color: #ffd9dd; }
+  .clock { font-family: 'Oswald', sans-serif; font-size: 64px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+  .clock.hot { color: #ff5e69; }
+  .timerrow { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .teams { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .team { border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+  .team input { width: 100%; background: #111; border: 1px solid #444; color: #fff; border-radius: 5px; padding: 7px; font: inherit; font-weight: 700; margin-bottom: 8px; }
+  .team .st { font-size: 12px; color: var(--mute); margin-bottom: 8px; min-height: 16px; }
+  .team.done { border-color: var(--gold); background: rgba(201,164,92,.07); }
+  .ans { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 8px; }
+  .ans button { font-size: 12px; padding: 6px; text-align: left; }
+  .ans button.sel { background: #3d5a86; border-color: #6d8fc4; color: #fff; }
+  .ans button.blocked { text-decoration: line-through; opacity: .45; }
+  .eval { font-size: 13px; line-height: 1.5; }
+  .eval .good { color: #7fe0a3; font-weight: 700; } .eval .bad { color: #ff8f99; font-weight: 700; }
+  .verdict { margin-top: 8px; padding: 10px; border-radius: 6px; background: #111; border: 1px dashed var(--gold); font-weight: 700; }
+  .steps { display: grid; gap: 5px; }
+  .steps button { text-align: left; }
+  .steps button.done { background: #24301f; border-color: #4f7a45; }
+  .steps button.next { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+  .preview { position: relative; width: 100%; aspect-ratio: 16/9; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #000; }
+  .preview iframe { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .hint { color: var(--mute); font-size: 12px; line-height: 1.45; }
+  .kbd { font-family: 'JetBrains Mono', monospace; background: #333; border-radius: 3px; padding: 0 5px; font-size: 11px; }
+  .rounds button { min-width: 90px; }
+  .log { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #bfb4a8; max-height: 140px; overflow: auto; white-space: pre-wrap; }
+  .solution { background: #2a1013; border: 1px solid var(--wine); border-radius: 6px; padding: 8px 10px; font-size: 12.5px; }
+  .solution summary { cursor: pointer; color: #ffb3ba; font-weight: 700; }
+</style>
+</head>
+<body>
+<header>
+  <h1><b>◆</b> PŘÍPAD 719 · REŽIE</h1>
+  <span class="secret">⚠ TAJNÉ – tuto obrazovku nikdy neukazujte publiku · veřejný výstup = obrazovka.html</span>
+  <span><button id="openScreen">Otevřít veřejnou obrazovku ↗</button></span>
+</header>
+<main>
+  <div>
+    <section>
+      <h2>Fáze vysílání <span class="hint">klávesy <span class="kbd">1</span>–<span class="kbd">6</span></span></h2>
+      <div class="phases" id="phases"></div>
+    </section>
+
+    <section>
+      <h2>Časomíra <span class="hint"><span class="kbd">Mezerník</span> start/pauza</span></h2>
+      <div class="timerrow">
+        <div class="clock" id="clock">10:00</div>
+        <div class="btns">
+          <button class="big primary" id="tStart">▶ START</button>
+          <button class="big" id="tPause">❚❚ PAUZA</button>
+          <button id="tStop">■ UKONČIT</button>
+          <button id="tReset">↺ Reset</button>
+        </div>
+      </div>
+      <div class="btns" style="margin-top:10px">
+        <button data-set="600">10:00</button><button data-set="180">3:00</button><button data-set="60">1:00</button>
+        <button data-add="30">+30 s</button><button data-add="-30">−30 s</button>
+      </div>
+      <p class="hint" style="margin:8px 0 0">START automaticky přepne na fázi 3 · Vyšetřování. Po vypršení času se obrazovka sama přepne na 4 · Uzavření a zazní gong.</p>
+    </section>
+
+    <section>
+      <h2>Týmy a odevzdání <span class="hint">kolo <b id="roundLbl">1</b></span></h2>
+      <div class="teams" id="teams"></div>
+      <p class="hint" style="margin:8px 0 0">Klávesy <span class="kbd">Q</span> / <span class="kbd">P</span> = odevzdal Tým 1 / Tým 2. Zvolené jméno je vidět jen tady – na veřejné obrazovce se ukáže pouze „ODEVZDÁNO“.</p>
+    </section>
+
+    <section>
+      <h2>Rozstřel a dodatečné indicie</h2>
+      <div class="btns rounds" id="rounds"></div>
+      <div class="btns" style="margin-top:8px">
+        <button id="clue1">Zobrazit indicii D09</button>
+        <button id="clue2">Zobrazit indicii D10</button>
+        <button id="clueHide">Skrýt indicii</button>
+      </div>
+      <p class="hint" style="margin:8px 0 0">2. kolo: nastaví 3:00, vynuluje odevzdání (tipy 1. kola zůstávají zablokované). 3. kolo: 1:00. Postup viz moderátorský manuál.</p>
+    </section>
+
+    <section>
+      <h2>Záznam</h2>
+      <div class="log" id="log"></div>
+      <div class="btns" style="margin-top:8px"><button class="danger" id="resetAll">Vynulovat celou hru</button></div>
+    </section>
+  </div>
+
+  <div>
+    <section>
+      <h2>Náhled veřejné obrazovky</h2>
+      <div class="preview" id="preview"><iframe src="obrazovka.html?preview=1" id="pv" title="náhled"></iframe></div>
+    </section>
+
+    <section>
+      <h2>Vyhodnocení (jen režie)</h2>
+      <div class="eval" id="eval"></div>
+    </section>
+
+    <section>
+      <h2>Odhalení – krok za krokem <span class="hint"><span class="kbd">→</span> další krok · <span class="kbd">←</span> zpět</span></h2>
+      <div class="steps" id="steps"></div>
+      <div class="btns" style="margin-top:10px">
+        <button class="big primary" id="announce">🏆 VYHLÁSIT VÍTĚZE</button>
+        <select id="winOverride" style="background:#111;color:#fff;border:1px solid #444;border-radius:6px;padding:8px"><option value="auto">vítěz: automaticky</option><option value="0">vítěz: Tým 1</option><option value="1">vítěz: Tým 2</option></select>
+      </div>
+    </section>
+
+    <section>
+      <details class="solution"><summary>Tahák řešení (klikněte)</summary>
+        <p>Vrah: <b>Lucie Marková (D)</b>. Ve tmě při videu (22:38–22:42) vešla dveřmi S1 ze servisní chodby s vypůjčenou kartou ORG-02 (22:39:12), kápla jed do sklenice na stolku a odešla (22:40:31). Alibi: Klára – kamera v hale; Holan – bar + platba PIN 22:41:55; Kovář – u režie s technikem.</p>
+      </details>
+    </section>
+  </div>
+</main>
+
+<script src="case719-core.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { CASE, initialState, remaining, fmt, createBus, SFX } = Case719;
+
+  /* ============ TAJNÁ DATA (pouze režie) ============ */
+  const SECRET = {
+    culprit: 'D',
+    // pořadí vylučování na obrazovce
+    eliminate: [
+      { id: 'A', stamp: 'NEVINNÁ', why: 'Lhala, že sledovala přípitek. Celé video ale seděla na kameře v hotelové hale a volala rozvodovému advokátovi.' },
+      { id: 'C', stamp: 'NEVINEN', why: 'Dlužník s lékařskou brašnou. Během videa ale seděl u osvětleného baru a ve 22:41:55 platil kartou s PINem.' },
+      { id: 'B', stamp: 'NEVINEN', why: 'Služební dveře otevřela jeho karta ORG-02 – on sám ale celé video opravoval s technikem zvuk u režie.' },
+    ],
+    culpritLine: 'S půjčenou kartou ORG-02 vešla ve tmě ze servisní chodby dveřmi S1 – přímo ke stolku se sklenicí.',
+    proofs: [
+      ['Jediná příležitost', 'Jed se do sklenice dostal ve tmě při videu 22:38–22:42 (laboratoř + technik).'],
+      ['Dveře S1 · 22:39:12', 'Vstup ze servisní chodby kartou ORG-02 – Kovář ji půjčil Lucii, sám stál u režie.'],
+      ['Kuchyně má zadní dveře', 'Šéfkuchař: ve 22:38 odešla do servisní chodby „si zavolat“. Telefon žádný hovor nezaznamenal.'],
+    ],
+  };
+  const NAME = Object.fromEntries(CASE.suspects.map((s) => [s.id, s.name]));
+  const CLUES = {
+    1: { tag: 'D09', title: 'Dodatečná výpověď – pomocná kuchařka', html: '„Ve 22:40 jsem okénkem ve dveřích kuchyně zahlédla v servisní chodbě ženu v <b>tmavě zeleném kostýmu</b>, jak u služebních dveří salonku něco hodila do koše.“' },
+    2: { tag: 'D10', title: 'Protokol o osobní prohlídce', html: 'Při osobní prohlídce Lucie Markové byla v pouzdru jejího mobilního telefonu nalezena <b>přístupová karta ORG-02</b>.' },
+  };
+
+  /* ============ STAV ============ */
+  const KEY_PRIV = 'case719.private';
+  const bus = createBus(null);
+  let pub = bus.load() || initialState();
+  let priv = loadPriv() || { answers: { 1: [null, null], 2: [null, null], 3: [null, null] }, times: { 1: [null, null], 2: [null, null], 3: [null, null] }, log: [] };
+
+  function loadPriv() { try { return JSON.parse(localStorage.getItem(KEY_PRIV)); } catch (e) { return null; } }
+  function savePriv() { try { localStorage.setItem(KEY_PRIV, JSON.stringify(priv)); } catch (e) {} }
+  function log(msg) { const t = new Date().toLocaleTimeString('cs-CZ'); priv.log.unshift(t + '  ' + msg); priv.log = priv.log.slice(0, 80); savePriv(); }
+  function sound(name) { pub.sound = (pub.sound || 0) + 1; pub.soundName = name; }
+  function commit() { bus.publish(pub); savePriv(); draw(); }
+
+  /* ============ FÁZE ============ */
+  const PHASES = [['intro', '1 Úvod', 'Velké finále'], ['case', '2 Případ', 'oběť, pokyn'], ['investigation', '3 Vyšetřování', 'odpočet'],
+    ['closed', '4 Uzavření', 'konec času'], ['reveal', '5 Odhalení', 'krok za krokem'], ['winner', '6 Vítěz', 'OZ 719']];
+  function setPhase(p) {
+    if (p === 'winner' && !pub.winner) { alert('Nejdřív zvolte vítěze tlačítkem VYHLÁSIT VÍTĚZE.'); return; }
+    pub.phase = p; if (p !== 'investigation') pub.clue = pub.clue && p === 'closed' ? null : pub.clue;
+    if (p === 'closed') sound('gong');
+    log('Fáze → ' + p); commit();
+  }
+
+  /* ============ ČASOMÍRA ============ */
+  function tStart() {
+    const t = pub.timer; if (t.running) return;
+    if (t.remaining <= 0) t.remaining = t.duration;
+    t.running = true; t.endsAt = Date.now() + t.remaining;
+    if (pub.phase !== 'investigation') pub.phase = 'investigation';
+    pub.clue = null;
+    log('Časomíra START (' + fmt(t.remaining) + ')'); commit();
+  }
+  function tPause() { const t = pub.timer; if (!t.running) return; t.remaining = remaining(t); t.running = false; log('Časomíra PAUZA (' + fmt(t.remaining) + ')'); commit(); }
+  function tSet(sec) { const t = pub.timer; t.duration = sec * 1000; t.remaining = t.duration; t.running = false; log('Časomíra nastavena na ' + fmt(t.duration)); commit(); }
+  function tAdd(sec) { const t = pub.timer; if (t.running) t.endsAt += sec * 1000; else t.remaining = Math.max(0, t.remaining + sec * 1000); commit(); }
+  function tStop() { const t = pub.timer; t.remaining = 0; t.running = false; pub.phase = 'closed'; sound('gong'); log('Vyšetřování ukončeno'); commit(); }
+  function elapsed() { const t = pub.timer; return t.duration - remaining(t); }
+
+  /* ============ TÝMY ============ */
+  function submit(i) {
+    const tm = pub.teams[i]; const r = pub.round;
+    if (tm.status === 'submitted') return;
+    const order = pub.teams.filter((t) => t.status === 'submitted').length + 1;
+    tm.status = 'submitted'; tm.order = order; tm.submittedAt = elapsed();
+    priv.times[r][i] = { elapsed: tm.submittedAt, order, wall: Date.now() };
+    sound('submit'); log(`${tm.name} ODEVZDAL (kolo ${r}, ${order}., v čase ${fmt(tm.submittedAt)} od startu)`);
+    if (pub.teams.every((t) => t.status === 'submitted')) log('Oba týmy odevzdaly – můžete UKONČIT časomíru.');
+    commit();
+  }
+  function unsubmit(i) {
+    const tm = pub.teams[i]; if (!confirm('Zrušit odevzdání týmu ' + tm.name + '?')) return;
+    tm.status = 'investigating'; tm.order = null; tm.submittedAt = null; priv.times[pub.round][i] = null;
+    pub.teams.forEach((t) => { if (t.status === 'submitted') t.order = 1; });
+    log(tm.name + ': odevzdání zrušeno'); commit();
+  }
+  function blockedFor(i) { const b = []; for (let r = 1; r < pub.round; r++) if (priv.answers[r][i]) b.push(priv.answers[r][i]); return b; }
+  function setAnswer(i, id) {
+    if (blockedFor(i).includes(id)) { alert('Toto jméno tým zvolil v předchozím kole – je neplatné.'); return; }
+    priv.answers[pub.round][i] = id; log(`${pub.teams[i].name}: odpověď zadána (kolo ${pub.round})`); savePriv(); draw();
+  }
+
+  /* ============ VYHODNOCENÍ ============ */
+  function evaluate(r) {
+    r = r || pub.round;
+    const a = priv.answers[r], t = priv.times[r];
+    const res = [0, 1].map((i) => ({ i, answer: a[i], correct: a[i] === SECRET.culprit, order: t[i] ? t[i].order : 99, submitted: !!t[i] }));
+    const good = res.filter((x) => x.correct && x.submitted).sort((x, y) => x.order - y.order);
+    if (good.length) return { winner: good[0].i, res, text: good.length === 2 ? 'Oba správně – vyhrává dřívější odevzdání: ' + pub.teams[good[0].i].name : 'Správně jen ' + pub.teams[good[0].i].name };
+    return { winner: null, res, text: r < 3 ? 'Oba týmy špatně → ROZSTŘEL: ' + (r + 1) + '. kolo (neodhalovat vraha!)' : 'Oba špatně i ve 3. kole → rozstřelová otázka (manuál): „V kolik otevřela karta ORG-02 dveře S1?“ (22:39:12)' };
+  }
+
+  /* ============ ODHALENÍ ============ */
+  const STEPS = [
+    ['Vyřadit: ' + NAME.A, () => ({ eliminated: SECRET.eliminate.slice(0, 1) })],
+    ['Vyřadit: ' + NAME.C, () => ({ eliminated: SECRET.eliminate.slice(0, 2) })],
+    ['Vyřadit: ' + NAME.B, () => ({ eliminated: SECRET.eliminate.slice(0, 3) })],
+    ['ODHALIT VRAHA', () => ({ eliminated: SECRET.eliminate, culprit: { id: SECRET.culprit, line: SECRET.culpritLine, proofs: SECRET.proofs } })],
+    ['Ukázat tipy týmů', () => ({ eliminated: SECRET.eliminate, culprit: { id: SECRET.culprit, line: SECRET.culpritLine, proofs: SECRET.proofs },
+      answers: [0, 1].map((i) => ({ team: pub.teams[i].name, round: pub.round, answer: NAME[priv.answers[pub.round][i]] || null, correct: priv.answers[pub.round][i] === SECRET.culprit })) })],
+  ];
+  function setStep(n) {
+    n = Math.max(0, Math.min(STEPS.length, n));
+    if (n >= 4 && pub.reveal.step < 4) {
+      const ev = evaluate();
+      if (pub.teams.some((t) => t.status !== 'submitted') && !confirm('Ne všechny týmy odevzdaly. Opravdu odhalit vraha?')) return;
+      if (ev.winner === null && pub.round < 3 && !confirm('Oba týmy se mýlí – podle pravidel následuje ROZSTŘEL a vrah se NEMÁ odhalit. Přesto odhalit?')) return;
+    }
+    pub.phase = 'reveal'; pub.clue = null;
+    pub.reveal = n === 0 ? { step: 0, eliminated: [], culprit: null, answers: null } : Object.assign({ step: n, eliminated: [], culprit: null, answers: null }, STEPS[n - 1][1]());
+    sound(n === 4 ? 'reveal' : n === 0 ? 'tick' : 'hit');
+    log('Odhalení – krok ' + n); commit();
+  }
+  function announce() {
+    const ov = document.getElementById('winOverride').value;
+    const ev = evaluate();
+    const w = ov === 'auto' ? ev.winner : +ov;
+    if (w === null) { alert('Automaticky nelze určit vítěze: ' + ev.text + '\nPokud je výsledek jasný, zvolte vítěze ručně.'); return; }
+    if (pub.reveal.step < 4 && !confirm('Vrah ještě nebyl odhalen. Přesto vyhlásit vítěze?')) return;
+    pub.winner = { team: w, name: pub.teams[w].name }; pub.phase = 'winner'; pub.clue = null; sound('win');
+    log('VÍTĚZ: ' + pub.teams[w].name + ' – OZ 719 + 3 000 bodů'); commit();
+  }
+
+  /* ============ KOLA / INDICIE ============ */
+  function setRound(r) {
+    if (r === pub.round) return;
+    if (r > pub.round && !confirm(`Zahájit ${r}. kolo (rozstřel)? Odevzdání se vynulují.`)) return;
+    pub.round = r; pub.teams.forEach((t) => { t.status = 'investigating'; t.order = null; t.submittedAt = null; });
+    pub.reveal = { step: 0, eliminated: [], culprit: null, answers: null }; pub.winner = null;
+    const sec = r === 1 ? 600 : r === 2 ? 180 : 60; pub.timer = { duration: sec * 1000, remaining: sec * 1000, running: false, endsAt: 0 };
+    pub.phase = 'closed'; pub.clue = r > 1 ? CLUES[r - 1] : null;
+    log(`Kolo ${r} připraveno (${fmt(sec * 1000)})` + (r > 1 ? ', zobrazena indicie ' + CLUES[r - 1].tag : '')); commit();
+  }
+  function showClue(n) { pub.clue = CLUES[n]; sound('hit'); log('Indicie ' + CLUES[n].tag + ' na obrazovce'); commit(); }
+
+  /* ============ VYKRESLENÍ REŽIE ============ */
+  const $ = (id) => document.getElementById(id);
+  function draw() {
+    $('phases').innerHTML = PHASES.map(([k, l, s]) => `<button data-ph="${k}" class="${pub.phase === k ? 'on' : ''}">${l}<small>${s}</small></button>`).join('');
+    $('roundLbl').textContent = pub.round;
+    $('rounds').innerHTML = [1, 2, 3].map((r) => `<button data-round="${r}" class="${pub.round === r ? 'on' : ''}">${r === 1 ? '1. kolo' : r + '. kolo'}</button>`).join('');
+    $('teams').innerHTML = pub.teams.map((t, i) => {
+      const a = priv.answers[pub.round][i], bl = blockedFor(i);
+      return `<div class="team ${t.status === 'submitted' ? 'done' : ''}">
+        <input data-name="${i}" value="${t.name.replace(/"/g, '&quot;')}">
+        <div class="st">${t.status === 'submitted' ? `✔ ODEVZDÁNO jako ${t.order}. · ${fmt(t.submittedAt)} od startu` : 'vyšetřuje…'}</div>
+        ${t.status === 'submitted' ? `<button data-unsub="${i}" class="danger">Zrušit odevzdání</button>` : `<button class="big primary" data-sub="${i}">ODEVZDÁNO (${i ? 'P' : 'Q'})</button>`}
+        <div class="ans">${CASE.suspects.map((s) => `<button data-ans="${i}:${s.id}" class="${a === s.id ? 'sel' : ''} ${bl.includes(s.id) ? 'blocked' : ''}">${s.id} · ${s.name}</button>`).join('')}</div>
+      </div>`;
+    }).join('');
+    const ev = evaluate();
+    $('eval').innerHTML = ev.res.map((x) => `${pub.teams[x.i].name}: ${x.answer ? NAME[x.answer] : '<i>bez odpovědi</i>'} ${x.answer ? (x.correct ? '<span class="good">SPRÁVNĚ</span>' : '<span class="bad">ŠPATNĚ</span>') : ''} ${x.submitted ? '· pořadí ' + x.order + '.' : '· neodevzdáno'}`).join('<br>')
+      + `<div class="verdict">${ev.text}</div>`;
+    $('steps').innerHTML = [['0 · Výchozí obrazovka odhalení (4 podezřelí)']].concat(STEPS.map((s, i) => [(i + 1) + ' · ' + s[0]])).map(([l], n) =>
+      `<button data-step="${n}" class="${n <= pub.reveal.step && pub.phase === 'reveal' ? 'done' : ''} ${n === pub.reveal.step + 1 ? 'next' : ''}">${l}</button>`).join('');
+    $('log').textContent = priv.log.join('\n');
+  }
+
+  function tickClock() {
+    const ms = remaining(pub.timer);
+    const c = $('clock'); c.textContent = fmt(ms); c.classList.toggle('hot', ms <= 60000);
+    if (pub.timer.running && ms <= 0) { pub.timer.running = false; pub.timer.remaining = 0; pub.phase = 'closed'; sound('gong'); log('Čas vypršel'); commit(); }
+    requestAnimationFrame(tickClock);
+  }
+
+  function scalePreview() { const p = $('preview'); $('pv').style.transform = `scale(${p.clientWidth / 1920})`; }
+  addEventListener('resize', scalePreview);
+
+  /* ============ UDÁLOSTI ============ */
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.ph) setPhase(b.dataset.ph);
+    else if (b.dataset.set) tSet(+b.dataset.set);
+    else if (b.dataset.add) tAdd(+b.dataset.add);
+    else if (b.dataset.sub) submit(+b.dataset.sub);
+    else if (b.dataset.unsub) unsubmit(+b.dataset.unsub);
+    else if (b.dataset.ans) { const [i, id] = b.dataset.ans.split(':'); setAnswer(+i, id); }
+    else if (b.dataset.step) setStep(+b.dataset.step);
+    else if (b.dataset.round) setRound(+b.dataset.round);
+  });
+  document.addEventListener('change', (e) => { if (e.target.dataset.name !== undefined) { pub.teams[+e.target.dataset.name].name = e.target.value.trim() || 'TÝM'; commit(); } });
+  $('tStart').onclick = tStart; $('tPause').onclick = tPause; $('tStop').onclick = tStop; $('tReset').onclick = () => tSet(pub.timer.duration / 1000);
+  $('clue1').onclick = () => showClue(1); $('clue2').onclick = () => showClue(2); $('clueHide').onclick = () => { pub.clue = null; commit(); };
+  $('announce').onclick = announce;
+  $('openScreen').onclick = () => window.open('obrazovka.html', 'case719screen', 'width=1280,height=720');
+  $('resetAll').onclick = () => {
+    if (!confirm('Opravdu vynulovat celou hru včetně odpovědí?')) return;
+    pub = initialState(); priv = { answers: { 1: [null, null], 2: [null, null], 3: [null, null] }, times: { 1: [null, null], 2: [null, null], 3: [null, null] }, log: [] };
+    log('Hra vynulována'); commit();
+  };
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    if (e.code === 'Space') { e.preventDefault(); pub.timer.running ? tPause() : tStart(); }
+    else if (e.key >= '1' && e.key <= '6') setPhase(PHASES[+e.key - 1][0]);
+    else if (e.key === 'q' || e.key === 'Q') submit(0);
+    else if (e.key === 'p' || e.key === 'P') submit(1);
+    else if (e.key === 'ArrowRight') setStep(pub.phase === 'reveal' ? pub.reveal.step + 1 : 0);
+    else if (e.key === 'ArrowLeft') setStep(pub.reveal.step - 1);
+  });
+
+  bus.publish(pub); draw(); tickClock(); setTimeout(scalePreview, 50);
+})();
+</script>
+</body>
+</html>

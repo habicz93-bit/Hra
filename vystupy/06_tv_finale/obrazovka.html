@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Případ 719 – obrazovka</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root { --bg: #0b0909; --wine: #8e1f2c; --wine-2: #b3333f; --gold: #c9a45c; --cream: #efe5d3; --mute: #8f8273; --ok: #3f9a62; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  body { font-family: 'InterW', 'Inter', sans-serif; color: var(--cream); }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 35%, #2a1215 0%, #120b0c 45%, #050404 100%); }
+  #stage::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 2px, transparent 2px 4px); z-index: 50; }
+  .grain { position: absolute; inset: -50%; pointer-events: none; opacity: .06; z-index: 49;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+    animation: grain 1s steps(6) infinite; }
+  @keyframes grain { 0%{transform:translate(0,0)} 33%{transform:translate(-3%,2%)} 66%{transform:translate(2%,-3%)} 100%{transform:translate(0,0)} }
+  .scene { position: absolute; inset: 0; animation: fadein .9s ease both; }
+  @keyframes fadein { from { opacity: 0; transform: scale(1.02); } to { opacity: 1; transform: none; } }
+  .serif { font-family: 'Playfair Display', Georgia, serif; }
+  .osw { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: .3em; }
+  .bar { position: absolute; left: 0; right: 0; top: 0; height: 64px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 64px; border-bottom: 1px solid rgba(201,164,92,.25); font-family: 'Oswald', sans-serif; letter-spacing: .3em; font-size: 20px; color: var(--mute); text-transform: uppercase; z-index: 5; }
+  .bar b { color: var(--cream); font-weight: 500; }
+  .bar .dot { display: inline-block; width: 12px; height: 12px; background: var(--wine-2); transform: rotate(45deg); margin-right: 16px; }
+
+  /* 1 – úvod */
+  .intro { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .intro .k { font-size: 34px; color: var(--gold); letter-spacing: .6em; animation: rise 1.2s .2s both; }
+  .intro h1 { font-size: 300px; line-height: .9; margin: 30px 0 0; font-weight: 900; color: #fff; letter-spacing: .01em; position: relative;
+    animation: rise 1.4s .5s both; text-shadow: 0 0 60px rgba(179,51,63,.35); }
+  .intro h1 span { color: var(--wine-2); }
+  .intro .shine { background: linear-gradient(100deg, #fff 40%, #ffe8c2 50%, #fff 60%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 5s 2s infinite; }
+  @keyframes shine { 0% { background-position: 100% 0; } 40%, 100% { background-position: 0 0; } }
+  .intro .pts { margin-top: 46px; display: flex; gap: 40px; align-items: center; animation: rise 1.2s 1.2s both; }
+  .intro .pts .p { font-family: 'Oswald', sans-serif; font-size: 96px; font-weight: 700; color: var(--gold); letter-spacing: .06em; }
+  .intro .pts .l { width: 2px; height: 90px; background: rgba(201,164,92,.5); }
+  .intro .pts .t { text-align: left; font-family: 'Oswald', sans-serif; letter-spacing: .25em; font-size: 30px; color: var(--cream); line-height: 1.4; }
+  .intro .tape { position: absolute; left: -100px; right: -100px; bottom: 120px; height: 66px; background: #e9dfc9; color: #111; transform: rotate(-3deg);
+    font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: .6em; display: flex; align-items: center; white-space: nowrap; overflow: hidden; }
+  .intro .tape div { animation: tape 30s linear infinite; }
+  @keyframes tape { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+
+  /* 2 – případ */
+  .case { display: grid; grid-template-columns: 500px 1fr; gap: 90px; padding: 120px 130px 100px; align-items: start; }
+  .polaroid { background: #f1ebe0; padding: 22px 22px 70px; transform: rotate(-3deg); box-shadow: 0 30px 80px rgba(0,0,0,.6); position: relative; animation: rise 1s .3s both; }
+  .polaroid img { width: 100%; display: block; filter: grayscale(.55) contrast(1.05); }
+  .polaroid .cap { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: #222; font-family: 'Playfair Display', serif; font-size: 34px; font-style: italic; }
+  .polaroid .st { position: absolute; top: 40px; right: -40px; border: 6px solid var(--wine-2); color: var(--wine-2); font-family: 'Oswald', sans-serif; font-size: 40px; font-weight: 700;
+    letter-spacing: .15em; padding: 6px 22px; transform: rotate(12deg); background: rgba(241,235,224,.85); }
+  .case h2 { font-size: 30px; color: var(--gold); margin: 0 0 16px; font-weight: 500; }
+  .case h1 { font-size: 84px; margin: 0 0 24px; color: #fff; line-height: 1; }
+  .case p.lead { font-size: 32px; line-height: 1.42; color: #e8dccb; margin: 0 0 28px; font-family: 'Playfair Display', serif; }
+  .facts { display: grid; grid-template-columns: 200px 1fr; row-gap: 10px; font-size: 28px; border-top: 1px solid rgba(201,164,92,.3); padding-top: 26px; }
+  .facts dt { font-family: 'Oswald', sans-serif; letter-spacing: .2em; color: var(--mute); text-transform: uppercase; font-size: 24px; padding-top: 5px; }
+  .facts dd { margin: 0; color: #fff; }
+  .warn { position: absolute; left: 0; right: 0; bottom: 0; height: 110px; background: var(--wine); display: flex; align-items: center; justify-content: center; gap: 30px;
+    font-family: 'Oswald', sans-serif; font-size: 40px; letter-spacing: .25em; color: #fff; text-transform: uppercase; }
+  .warn i { width: 22px; height: 22px; background: #fff; transform: rotate(45deg); animation: blink 1.2s infinite; }
+  @keyframes blink { 50% { opacity: .2; } }
+
+  /* 3 – vyšetřování */
+  .inv { padding: 110px 80px 60px; }
+  .clock { text-align: center; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 270px; line-height: 1; color: #fff; letter-spacing: .02em;
+    font-variant-numeric: tabular-nums; text-shadow: 0 0 80px rgba(179,51,63,.4); transition: color .3s; }
+  .clock.hot { color: #ff4b57; animation: pulse 1s infinite; }
+  .clock.paused { opacity: .45; }
+  @keyframes pulse { 50% { text-shadow: 0 0 120px rgba(255,75,87,.9); } }
+  .clock-label { text-align: center; font-size: 30px; color: var(--gold); margin-bottom: -10px; }
+  .row4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; margin: 30px 330px 0; }
+  .sus { position: relative; text-align: center; }
+  .sus .frame { position: relative; border: 3px solid rgba(239,229,211,.75); background: #111; overflow: hidden; aspect-ratio: 4/5; }
+  .sus img { width: 100%; height: 100%; object-fit: cover; display: block; transition: filter .8s; }
+  .sus .nm { font-family: 'Playfair Display', serif; font-size: 30px; margin-top: 14px; color: #fff; line-height: 1.15; }
+  .sus .rl { font-size: 20px; color: var(--mute); margin-top: 4px; }
+  .sus .letter { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,.7); font-family: 'Oswald', sans-serif; font-size: 22px; letter-spacing: .2em; padding: 3px 12px; }
+  .teams { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; display: grid; grid-template-columns: 1fr 1fr; }
+  .team { display: flex; align-items: center; justify-content: center; gap: 30px; font-family: 'Oswald', sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+  .team:first-child { border-right: 1px solid rgba(201,164,92,.3); }
+  .team .tn { font-size: 46px; color: #fff; font-weight: 700; letter-spacing: .1em; }
+  .team .ts { font-size: 30px; padding: 10px 26px; border: 2px solid currentColor; color: var(--gold); }
+  .team.inv .ts { animation: blink 1.6s infinite; }
+  .team.done .ts { color: #111; background: var(--gold); border-color: var(--gold); }
+  .team.done { background: rgba(201,164,92,.08); }
+
+  /* 4 – uzavření */
+  .closed { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-bottom: 150px; }
+  .closed .big { font-size: 150px; font-weight: 900; color: #fff; line-height: 1; }
+  .closed .stampbig { margin-top: 50px; border: 10px solid var(--wine-2); color: var(--wine-2); font-family: 'Oswald', sans-serif; font-size: 90px; font-weight: 700; padding: 10px 60px;
+    letter-spacing: .2em; transform: rotate(-5deg); animation: stamp .5s .4s both cubic-bezier(.2,1.6,.4,1); }
+  @keyframes stamp { from { opacity: 0; transform: rotate(-5deg) scale(2.2); } to { opacity: 1; transform: rotate(-5deg) scale(1); } }
+
+  /* 5 – odhalení */
+  .rev { padding: 110px 80px 0; }
+  .rev .row4 { margin: 24px 250px 0; gap: 50px; }
+  .sus.out img { filter: grayscale(1) brightness(.45); }
+  .sus .x { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; }
+  .sus.out .x { opacity: 1; animation: stamp .45s both cubic-bezier(.2,1.6,.4,1); }
+  .sus .x span { border: 7px solid #ddd; color: #eee; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 44px; letter-spacing: .14em; padding: 4px 18px; transform: rotate(-12deg); background: rgba(0,0,0,.45); }
+  .sus .why { font-size: 19px; line-height: 1.32; color: #d8ccb9; margin-top: 10px; min-height: 90px; opacity: 0; }
+  .sus.out .why, .sus.guilty .why { opacity: 1; transition: opacity .8s .4s; }
+  .sus.guilty .frame { border-color: var(--wine-2); box-shadow: 0 0 0 6px var(--wine-2), 0 0 120px rgba(179,51,63,.8); animation: guilty 1.2s both; }
+  .sus.guilty .x { opacity: 1; } .sus.guilty .x span { border-color: var(--wine-2); color: #fff; background: var(--wine-2); font-size: 64px; transform: rotate(-8deg); animation: stamp .5s 1s both cubic-bezier(.2,1.6,.4,1); }
+  .sus.dim { opacity: .35; }
+  @keyframes guilty { from { transform: scale(1); } 40% { transform: scale(1.08); } to { transform: scale(1.06); } }
+  .rev .title { text-align: center; font-size: 34px; color: var(--gold); }
+  .proofs { position: absolute; left: 160px; right: 160px; bottom: 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; animation: rise 1s 1.6s both; }
+  .proofs div { border-top: 4px solid var(--wine-2); background: rgba(255,255,255,.04); padding: 14px 20px; font-size: 22px; line-height: 1.35; color: #eee; }
+  .proofs div b { display: block; font-family: 'Oswald', sans-serif; letter-spacing: .15em; color: var(--gold); font-size: 20px; margin-bottom: 6px; text-transform: uppercase; }
+  .answers { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; display: grid; grid-template-columns: 1fr 1fr; }
+  .answers .a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; animation: rise .8s both; }
+  .answers .a .tn { font-family: 'Oswald', sans-serif; font-size: 30px; letter-spacing: .25em; color: var(--mute); text-transform: uppercase; }
+  .answers .a .an { font-family: 'Playfair Display', serif; font-size: 52px; color: #fff; }
+  .answers .a.good { background: rgba(63,154,98,.22); } .answers .a.good .an::after { content: '  ✓'; color: #6fdc96; }
+  .answers .a.bad { background: rgba(179,51,63,.2); } .answers .a.bad .an { text-decoration: line-through; text-decoration-color: var(--wine-2); }
+
+  /* 6 – vítěz */
+  .win { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .win .k { font-size: 36px; color: var(--gold); letter-spacing: .5em; animation: rise 1s .2s both; }
+  .win .team-name { font-size: 210px; font-weight: 900; color: #fff; line-height: 1; margin: 30px 0; animation: rise 1.2s .6s both; text-shadow: 0 0 90px rgba(201,164,92,.5); }
+  .win .award { display: flex; gap: 60px; align-items: center; animation: rise 1s 1.3s both; }
+  .win .award div { border: 3px solid var(--gold); padding: 20px 50px; font-family: 'Oswald', sans-serif; font-size: 70px; font-weight: 700; color: var(--gold); letter-spacing: .08em; }
+  .win .award div small { display: block; font-size: 22px; letter-spacing: .3em; color: var(--cream); font-weight: 500; }
+  .confetti { position: absolute; top: -40px; width: 14px; height: 26px; animation: fall linear forwards; z-index: 3; }
+  @keyframes fall { to { transform: translateY(1200px) rotate(720deg); } }
+
+  /* dodatečná indicie */
+  .clue { position: absolute; left: 50%; top: 50%; width: 1300px; transform: translate(-50%, -50%) rotate(-1deg); background: #f3ecdf; color: #17120f; padding: 50px 70px 60px;
+    box-shadow: 0 40px 120px rgba(0,0,0,.8); z-index: 20; animation: cluein .7s both cubic-bezier(.2,1.3,.4,1); }
+  @keyframes cluein { from { opacity: 0; transform: translate(-50%, -40%) rotate(-6deg); } }
+  .clue .ck { font-family: 'Oswald', sans-serif; letter-spacing: .3em; color: var(--wine); font-size: 26px; text-transform: uppercase; }
+  .clue h3 { font-family: 'Playfair Display', serif; font-size: 64px; margin: 8px 0 24px; }
+  .clue p { font-family: 'Courier Prime', monospace; font-size: 34px; line-height: 1.45; margin: 0; }
+  .clue .tag { position: absolute; right: 60px; top: 50px; border: 4px solid #17120f; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 44px; padding: 2px 22px; }
+  .clue-dim { position: absolute; inset: 0; background: rgba(0,0,0,.6); z-index: 19; }
+  .clue-timer { position: absolute; right: 60px; bottom: 30px; z-index: 21; font-family: 'Oswald', sans-serif; font-size: 90px; font-weight: 700; color: #fff; }
+
+  #sound { position: fixed; left: 12px; bottom: 12px; z-index: 100; background: rgba(0,0,0,.7); color: #ccc; border: 1px solid #555; font: 13px sans-serif; padding: 6px 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="stage"><div class="grain"></div><div id="root"></div></div>
+<button id="sound" style="" title="Prohlížeč vyžaduje jedno kliknutí pro povolení zvuku">🔇 Klikněte pro zapnutí zvuku</button>
+<script src="case719-core.js"></script>
+<script>
+(function () {
+  const { CASE, initialState, remaining, fmt, createBus, SFX, audio } = Case719;
+  const root = document.getElementById('root');
+  const stage = document.getElementById('stage');
+  let state = initialState();
+  let sig = '', lastSound = null, lastSec = null, soundOn = false;
+
+  function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+    stage.style.transformOrigin = 'center center';
+  }
+  addEventListener('resize', fit); fit();
+
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const bar = (right) => `<div class="bar"><span><span class="dot"></span><b>${CASE.title}</b> · ${esc(CASE.show)}</span><span>${right || ''}</span></div>`;
+
+  const suspectCard = (s, extra) => {
+    const e = extra || {};
+    return `<div class="sus ${e.cls || ''}" data-id="${s.id}">
+      <div class="frame"><img src="${s.img}" alt=""><div class="letter">${s.id}</div><div class="x"><span>${e.stamp || ''}</span></div></div>
+      <div class="nm">${esc(s.name)}</div><div class="rl">${esc(s.role)}</div>${e.why !== undefined ? `<div class="why">${esc(e.why)}</div>` : ''}</div>`;
+  };
+
+  const teamBox = (t, i) => {
+    const done = t.status === 'submitted';
+    return `<div class="team ${done ? 'done' : 'inv'}"><span class="tn">${esc(t.name)}</span>
+      <span class="ts">${done ? 'ODEVZDÁNO' + (t.order ? ' · ' + t.order + '.' : '') : 'VYŠETŘUJE'}</span></div>`;
+  };
+
+  function render() {
+    const s = state;
+    let h = '';
+    const roundLbl = s.round > 1 ? `Rozstřel · ${s.round}. kolo` : 'Velké finále';
+    if (s.phase === 'intro') {
+      h = `<div class="scene intro">
+        <div class="k osw">Velké finále</div>
+        <h1 class="serif"><span class="shine">PŘÍPAD</span> <span>719</span></h1>
+        <div class="pts"><div class="p">3 000 BODŮ</div><div class="l"></div><div class="t">Poslední území<br><b style="color:#fff">${CASE.prize.territory}</b></div></div>
+        <div class="tape"><div>${'VYŠETŘOVÁNÍ VRAŽDY · NEPŘEKRAČOVAT · '.repeat(12)}</div></div>
+      </div>`;
+    } else if (s.phase === 'case') {
+      const v = CASE.victim;
+      h = `<div class="scene">${bar('Představení případu')}<div class="case">
+        <div class="polaroid"><img src="${v.img}" alt=""><div class="cap">${esc(v.name)}, ${v.age}</div><div class="st">OBĚŤ</div></div>
+        <div><h2 class="osw">${esc(v.role)}</h2><h1 class="serif">Smrt v Zimní zahradě</h1>
+        <p class="lead">${esc(v.text)}</p>
+        <dl class="facts">${v.facts.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div></div>
+        <div class="warn"><i></i>Obálky otevřete až na společný povel<i></i></div></div>`;
+    } else if (s.phase === 'investigation') {
+      h = `<div class="scene inv">${bar(roundLbl)}
+        <div class="clock-label osw">Čas na vyšetřování</div>
+        <div class="clock" id="clock">--:--</div>
+        <div class="row4">${CASE.suspects.map((x) => suspectCard(x)).join('')}</div>
+        <div class="teams">${s.teams.map(teamBox).join('')}</div></div>`;
+    } else if (s.phase === 'closed') {
+      const all = s.teams.every((t) => t.status === 'submitted');
+      const fresh = s.round > 1 && s.teams.every((t) => t.status !== 'submitted');
+      h = `<div class="scene closed">${bar(roundLbl)}
+        <div class="osw" style="font-size:34px;color:var(--gold);margin-bottom:30px">${fresh ? 'Oba týmy se mýlily' : 'Konec času'}</div>
+        <div class="big serif">${fresh ? 'Rozstřel<br>' + s.round + '. kolo' : 'Vyšetřování<br>uzavřeno'}</div>
+        <div class="stampbig">${fresh ? 'NOVÁ INDICIE' : all ? 'OBA TÝMY ODEVZDALY' : 'ČEKÁME NA ODPOVĚĎ'}</div>
+        <div class="teams">${s.teams.map(teamBox).join('')}</div></div>`;
+    } else if (s.phase === 'reveal') {
+      const r = s.reveal;
+      const out = {}; (r.eliminated || []).forEach((e) => (out[e.id] = e));
+      const g = r.culprit;
+      h = `<div class="scene rev">${bar('Odhalení')}
+        <div class="title osw">${g ? 'Vrah byl odhalen' : 'Kdo je vrah?'}</div>
+        <div class="row4">${CASE.suspects.map((x) => {
+          if (g && g.id === x.id) return suspectCard(x, { cls: 'guilty', stamp: 'VRAH', why: g.line });
+          if (out[x.id]) return suspectCard(x, { cls: 'out', stamp: out[x.id].stamp || 'NEVINEN', why: out[x.id].why });
+          return suspectCard(x, { cls: g ? 'dim' : '', why: '' });
+        }).join('')}</div>
+        ${g && !r.answers ? `<div class="proofs">${g.proofs.map(([t, d]) => `<div><b>${esc(t)}</b>${esc(d)}</div>`).join('')}</div>` : ''}
+        ${r.answers ? `<div class="answers">${r.answers.map((a) => `<div class="a ${a.correct ? 'good' : 'bad'}"><span class="tn">${esc(a.team)}${a.round > 1 ? ' · ' + a.round + '. kolo' : ''}</span><span class="an">${esc(a.answer || '— bez odpovědi —')}</span></div>`).join('')}</div>` : ''}
+      </div>`;
+    } else if (s.phase === 'winner') {
+      const w = s.winner || { name: '?' };
+      h = `<div class="scene win">
+        <div class="k osw">Případ 719 uzavřen · vítězí</div>
+        <div class="team-name serif">${esc(w.name)}</div>
+        <div class="award"><div><small>získává území</small>${CASE.prize.territory}</div><div><small>a k tomu</small>+3 000 BODŮ</div></div>
+      </div>`;
+    }
+    if (s.clue) {
+      h += `<div class="clue-dim"></div><div class="clue"><div class="ck">Dodatečná indicie · ${s.round}. kolo</div><div class="tag">${esc(s.clue.tag)}</div>
+        <h3>${esc(s.clue.title)}</h3><p>${s.clue.html}</p></div>${s.phase === 'investigation' ? '' : ''}`;
+    }
+    root.innerHTML = h;
+    if (s.phase === 'winner') confetti();
+  }
+
+  function confetti() {
+    const cols = ['#c9a45c', '#b3333f', '#efe5d3', '#fff'];
+    for (let i = 0; i < 140; i++) {
+      const c = document.createElement('div'); c.className = 'confetti';
+      c.style.left = Math.random() * 1920 + 'px';
+      c.style.background = cols[i % cols.length];
+      c.style.animationDuration = 3 + Math.random() * 4 + 's';
+      c.style.animationDelay = Math.random() * 2.5 + 's';
+      root.firstElementChild && root.appendChild(c);
+    }
+  }
+
+  function signature(s) { const c = JSON.parse(JSON.stringify(s)); delete c.timer; delete c.updated; delete c.sound; delete c.soundName; return JSON.stringify(c); }
+
+  function apply(next) {
+    if (!next || next.v !== 1) return;
+    const prev = state; state = next;
+    const ns = signature(next);
+    if (ns !== sig) { sig = ns; render(); }
+    if (next.sound !== lastSound) {
+      if (lastSound !== null && next.soundName && soundOn && SFX[next.soundName]) SFX[next.soundName]();
+      lastSound = next.sound;
+    }
+  }
+
+  function loop() {
+    const el = document.getElementById('clock');
+    if (el) {
+      const ms = remaining(state.timer);
+      el.textContent = fmt(ms);
+      el.classList.toggle('hot', ms <= 60000 && ms > 0);
+      el.classList.toggle('paused', !state.timer.running && ms > 0 && ms < state.timer.duration);
+      const sec = Math.ceil(ms / 1000);
+      if (state.timer.running && sec !== lastSec) {
+        if (soundOn && sec <= 10 && sec > 0) SFX.tick();
+        lastSec = sec;
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+
+  const bus = createBus(apply);
+  apply(bus.load() || initialState());
+  render();
+  loop();
+
+  const btn = document.getElementById('sound');
+  if (location.search.includes('preview')) btn.style.display = 'none';
+  btn.onclick = () => { audio(); soundOn = true; btn.style.display = 'none'; SFX.submit(); };
+  addEventListener('keydown', (e) => { if (e.key === 'f') document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); });
+})();
+</script>
+</body>
+</html>
