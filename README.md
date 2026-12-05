@@ -6,7 +6,7 @@ Detektivní finále soutěže **Máme rádi Kapitol – Vánoční speciál 2026
 
 | Soubor | Obsah | Tisk |
 |---|---|---|
-| `01_vysetrovaci_spis.pdf` | Spis pro týmy: obálka, úvodní zpráva, podezřelí, důkazy D01–D08 (10 listů A4) | **2×** (1 sada na tým) |
+| `01_vysetrovaci_spis.pdf` | Spis pro týmy: obálka, úvodní zpráva, podezřelí, důkazy D01–D08 (9 stran A4, vintage styl) | **2×** (1 sada na tým) |
 | `02_odpovedni_formular.pdf` | Formulář obvinění – Tým 1, Tým 2 | 1× (+1 záložní) |
 | `03_tajne_reseni_MODERATOR.pdf` | Pachatel, motiv, časová osa, dedukce, matice důkazů, audit, scénář odhalení | jen moderátor |
 | `04_moderatorsky_manual.pdf` | Příprava, tisk, obálky, zahájení, časomíra, odevzdání, vyhodnocení, rozstřel, minutáž | moderátor + režie |
