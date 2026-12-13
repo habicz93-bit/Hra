@@ -1,0 +1,29 @@
+PŘÍPAD 719 – CO VYTISKNOUT A PŘIPRAVIT
+======================================
+
+TISK (složka 1_TISK) – A4, měřítko 100 %, jednostranně, zapnout „tisk pozadí / grafika na pozadí“
+  01_vysetrovaci_spis.pdf ............ 2×  (jedna sada pro každý tým, 9 listů)
+  02_odpovedni_formular.pdf .......... 1×  (+1 záložní; list Tým 1 + list Tým 2)
+  07_dodatecne_indicie_MODERATOR.pdf . 1×  (rozstřel – rozstříhat podle čar, NEDÁVAT týmům)
+  03_tajne_reseni_MODERATOR.pdf ...... 1×  (jen moderátor)
+  04_moderatorsky_manual.pdf ......... 1–2× (moderátor + režie)
+
+PŘÍPRAVA DEN PŘEDEM
+  [ ] 2 velké obálky C4, nálepky „PŘÍPAD 719 · TÝM 1“ a „TÝM 2“
+  [ ] do každé: spis seřazený list 1–9 (nesešívat) + formulář svého týmu, zalepit
+  [ ] třetí obálka „DODATEČNÉ INDICIE“: rozstříhané listy ze 07 – má jen moderátor
+  [ ] 2 propisky na každý stůl týmu, stoly od sebe aspoň 4 m
+  [ ] moderátor: tajné řešení + manuál + hodinky / pohled na časomíru
+
+TECHNIKA (složka 2_TV_FINALE) – pokud finále ještě není zapojené v aplikaci
+  [ ] notebook + projektor jako rozšířená plocha
+  [ ] otevřít rezie.html → „Otevřít veřejnou obrazovku“ → okno na projektor → klávesa F → jedno kliknutí (zvuk)
+  [ ] vyzkoušet: 1–6 fáze, mezerník časomíra, Q/P odevzdal tým, šipka → odhalení
+  [ ] po zkoušce v režii „Vynulovat hru“
+  Funguje offline, bez internetu. Podrobnosti: specifikace_tv_obrazovek.pdf
+
+ZAPOJENÍ DO APLIKACE (složka 4_PRO_CLAUDE_CODE)
+  ZADANI_PRO_CLAUDE_CODE.md – vložit do Claude Code v repozitáři aplikace
+  spolu se složkou 2_TV_FINALE (zkopírovat do repozitáře jako pripad719/).
+
+GRAFIKA (složka 3_GRAFIKA) – portréty a plánek v SVG/PNG pro prezentace a aplikaci.

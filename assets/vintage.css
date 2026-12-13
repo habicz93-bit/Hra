@@ -18,12 +18,7 @@ body { color: var(--ink); font-family: 'Courier Prime', 'Courier New', monospace
 
 .page { width: 210mm; height: 297mm; margin: 0 auto 8mm; position: relative; overflow: hidden; padding: 16mm 17mm 14mm;
   break-after: page; page-break-after: always;
-  background:
-    radial-gradient(ellipse at 50% 45%, rgba(255,250,235,.55) 0%, rgba(255,250,235,0) 60%),
-    radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 62%, rgba(110,80,40,.22) 100%),
-    var(--paper); }
-.page::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .32; mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .2  0 0 0 .55 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+  background: #efe6d1 url('paper-a4.jpg') center / 100% 100% no-repeat; }
 .page:last-child { break-after: auto; page-break-after: auto; }
 @media print { html, body { background: #fff; } .page { margin: 0; } }
 

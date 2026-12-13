@@ -13,8 +13,11 @@ Detektivní finále soutěže **Máme rádi Kapitol – Vánoční speciál 2026
 | `05_graficke_podklady/` | Portréty (SVG + PNG 1200×1500), plánek (SVG + PNG), PDF s identitou a portréty | podle potřeby |
 | `06_tv_finale/` | TV modul: `obrazovka.html` (projektor), `rezie.html` (ovládání), specifikace PDF, náhledy | – |
 | `07_dodatecne_indicie_MODERATOR.pdf` | Rozstřel: indicie D09, D10 a formuláře 2. a 3. kola (stříhat) | 1×, jen moderátor |
+| `PRIPAD_719_balicek.zip` | Vše pohromadě: tisk, TV modul, grafika, zadání pro Claude Code + checklist `00_CO_VYTISKNOUT_A_PRIPRAVIT.txt` | – |
 
-Tisk: A4, měřítko 100 %, jednostranně. Vše je čitelné i černobíle.
+Všechny tiskoviny jsou ve vintage stylu spisu. Tisk: A4, měřítko 100 %, jednostranně, zapnout tisk pozadí. Vše je čitelné i černobíle.
+
+**Zapojení do aplikace:** `ZADANI_PRO_CLAUDE_CODE.md` – zadání pro Claude Code v repozitáři hlavní aplikace.
 
 ## TV modul – rychlý start
 1. Projektor jako rozšířená plocha. Na notebooku otevřít `vystupy/06_tv_finale/rezie.html`.
